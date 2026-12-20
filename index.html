@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DevAppP2P — video that lives on its viewers</title>
 <meta name="description" content="DevAppP2P is a peer-to-peer video app. Every published video is carried by the people watching it — no central server, no account, no algorithm. Free 7-day trial, then 3 EUR/month.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235B2EE5'/%3E%3Ctext x='32' y='41' font-family='Segoe UI, sans-serif' font-size='21' font-weight='700' fill='white' text-anchor='middle'%3EP2P%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="128x128" href="logo-128.png">
 <style>
   :root {
     --bg: #0b0b0d;
@@ -50,6 +50,8 @@
   header { position: sticky; top: 0; z-index: 10; background: rgba(11, 11, 13, 0.86); backdrop-filter: blur(8px); border-bottom: 1px solid var(--hairline); }
   .bar { display: flex; align-items: center; gap: 28px; height: 62px; }
   .wordmark { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
+  .wordmark img { display: block; width: 26px; height: 26px; border-radius: 7px; }
+  footer .wordmark img { width: 24px; height: 24px; border-radius: 6px; }
   .nav { display: flex; gap: 22px; margin-left: auto; align-items: center; }
   .nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
   .nav a:hover { color: var(--text); }
@@ -275,7 +277,7 @@
 <header>
   <div class="wrap bar">
     <a class="wordmark" href="#top" aria-label="DevAppP2P home">
-      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#5B2EE5"/><text x="32" y="41" font-family="Segoe UI, sans-serif" font-size="21" font-weight="700" fill="white" text-anchor="middle">P2P</text></svg>
+      <img src="logo-64.png" alt="">
       DevAppP2P
     </a>
     <nav class="nav">
@@ -563,7 +565,7 @@
     <div class="wrap foot-cols">
       <div class="foot-col">
         <a class="wordmark" href="#top">
-          <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#5B2EE5"/><text x="32" y="41" font-family="Segoe UI, sans-serif" font-size="21" font-weight="700" fill="white" text-anchor="middle">P2P</text></svg>
+          <img src="logo-64.png" alt="">
           DevAppP2P
         </a>
         <a class="foot-link" href="#how" data-i18n="foot.about">
