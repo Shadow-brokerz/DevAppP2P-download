@@ -161,6 +161,18 @@
   .hashes b { color: var(--text); font-weight: 400; }
   .sign-note { margin-top: 18px; font-size: 13px; color: var(--muted); }
 
+  /* download gate */
+  .gate { margin-top: 28px; border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface); padding: 18px 20px; max-width: 640px; }
+  .gate p { margin: 0; }
+  .gate-label { font-size: 14px; color: var(--muted); }
+  .gate-row { display: flex; gap: 10px; margin-top: 12px; }
+  .gate-input { flex: 1; min-width: 0; background: var(--bg); border: 1px solid var(--hairline); border-radius: 8px; color: var(--text); font: inherit; font-size: 14px; padding: 9px 12px; }
+  .gate-input::placeholder { color: var(--muted); opacity: 0.8; }
+  .gate-input:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: -1px; }
+  .gate-msg { margin-top: 10px; font-size: 13px; }
+  .gate-msg.ok { color: var(--accent-soft); }
+  .gate-msg.err { color: #ff8f8f; }
+
   /* faq */
   details { border-top: 1px solid var(--hairline); }
   details:last-child { border-bottom: 1px solid var(--hairline); }
@@ -474,6 +486,15 @@
       <h2 data-i18n="dl.h2">Get DevAppP2P</h2>
       <p class="muted num" data-i18n="dl.sub">v0.2.8 · released 2026-12-20 · Windows 10/11, 64-bit</p>
 
+      <div class="gate">
+        <p class="gate-label" data-i18n="gate.label">Downloads are protected by an access code. Enter it to unlock the buttons below.</p>
+        <div class="gate-row">
+          <input id="dlCode" class="gate-input" type="password" autocomplete="off" spellcheck="false" data-i18n-placeholder="gate.placeholder" placeholder="Access code" aria-label="Access code">
+          <button id="dlUnlock" class="btn btn-small" type="button" data-i18n="gate.unlock">Unlock</button>
+        </div>
+        <p id="gateMsg" class="gate-msg" hidden aria-live="polite"></p>
+      </div>
+
       <div class="dl-row">
         <span class="tag" data-i18n="dl.tag1">Installer · recommended</span>
         <div class="meta">
@@ -481,7 +502,7 @@
           <span class="file" data-i18n="dl.file1">DevAppP2P.Setup.exe — installs the app, creates the shortcut, uninstalls cleanly</span>
         </div>
         <span class="size num">115 MB</span>
-        <span class="btn btn-primary off" data-i18n="dl.btn" data-i18n-title="tag.wip" title="In dev">Download<i class="wip-tag">In dev</i></span>
+        <a id="dlBtn1" class="btn btn-primary off" data-i18n="dl.btn" data-i18n-title="tag.wip" title="In dev">Download<i class="wip-tag">In dev</i></a>
       </div>
 
       <div class="dl-row">
@@ -491,7 +512,7 @@
           <span class="file" data-i18n="dl.file2">DevAppP2P.exe — one file, no install, runs from anywhere</span>
         </div>
         <span class="size num">105 MB</span>
-        <span class="btn off" data-i18n="dl.btn" data-i18n-title="tag.wip" title="In dev">Download<i class="wip-tag">In dev</i></span>
+        <a id="dlBtn2" class="btn off" data-i18n="dl.btn" data-i18n-title="tag.wip" title="In dev">Download<i class="wip-tag">In dev</i></a>
       </div>
 
       <div class="hashes">
@@ -686,6 +707,12 @@
       "hash.i": "SHA-256 (installer):",
       "hash.p": "SHA-256 (portable):",
       "dl.sign": "The executable is not code-signed yet, so Windows SmartScreen may warn on first run: choose “More info”, then “Run anyway”. Code signing is on the roadmap.",
+      "gate.label": "Downloads are protected by an access code. Enter it to unlock the buttons below.",
+      "gate.placeholder": "Access code",
+      "gate.unlock": "Unlock",
+      "gate.error": "Wrong code. Check it and try again.",
+      "gate.ok": "Unlocked. The download buttons below are live.",
+      "dl.btnActive": "Download",
       "faq.label": "FAQ",
       "faq.h2": "Straight answers.",
       "faq.q1": "Do I need an account?",
@@ -790,6 +817,12 @@
       "hash.i": "SHA-256 (installateur) :",
       "hash.p": "SHA-256 (portable) :",
       "dl.sign": "L'exécutable n'est pas encore signé ; Windows SmartScreen peut donc afficher un avertissement au premier lancement : choisissez « Plus d'infos », puis « Exécuter quand même ». La signature de code est prévue.",
+      "gate.label": "Les téléchargements sont protégés par un code d'accès. Entrez-le pour déverrouiller les boutons ci-dessous.",
+      "gate.placeholder": "Code d'accès",
+      "gate.unlock": "Déverrouiller",
+      "gate.error": "Mauvais code. Vérifiez et réessayez.",
+      "gate.ok": "Déverrouillé. Les boutons de téléchargement ci-dessous sont actifs.",
+      "dl.btnActive": "Télécharger",
       "faq.label": "FAQ",
       "faq.h2": "Des réponses directes.",
       "faq.q1": "Ai-je besoin d'un compte ?",
@@ -825,6 +858,16 @@
   var html = document.documentElement;
   var metaDesc = document.querySelector('meta[name="description"]');
   var btn = document.getElementById("langBtn");
+  var dlBtns = [document.getElementById("dlBtn1"), document.getElementById("dlBtn2")];
+  var gateMsg = document.getElementById("gateMsg");
+  var unlocked = false;
+  var DL_URLS = [
+    "https://github.com/Shadow-brokerz/DevAppP2P-download/releases/download/v0.2.8/DevAppP2P.Setup.exe",
+    "https://github.com/Shadow-brokerz/DevAppP2P-download/releases/download/v0.2.8/DevAppP2P.exe"
+  ];
+  var CODE_HASH = "a06945d5178dd4964a318a3d1393d356491fcbe5055eee6e528cab545af7167b";
+
+  function curLang() { return html.getAttribute("lang") === "fr" ? "fr" : "en"; }
 
   function apply(lang) {
     var dict = I18N[lang] || I18N.en;
@@ -836,11 +879,16 @@
       var k = el.getAttribute("data-i18n-title");
       if (dict[k] != null) el.setAttribute("title", dict[k]);
     });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-placeholder");
+      if (dict[k] != null) el.setAttribute("placeholder", dict[k]);
+    });
     html.setAttribute("lang", lang);
     document.title = dict["meta.title"];
     if (metaDesc) metaDesc.setAttribute("content", dict["meta.desc"]);
     btn.textContent = lang === "fr" ? "EN" : "FR";
     btn.setAttribute("aria-label", lang === "fr" ? "Switch to English" : "Passer en français");
+    if (unlocked) dlBtns.forEach(function (a) { a.innerHTML = dict["dl.btnActive"]; });
     try { localStorage.setItem("devappp2p-lang", lang); } catch (e) {}
   }
 
@@ -852,8 +900,59 @@
   apply(initial);
 
   btn.addEventListener("click", function () {
-    var cur = html.getAttribute("lang") === "fr" ? "fr" : "en";
-    apply(cur === "fr" ? "en" : "fr");
+    apply(curLang() === "fr" ? "en" : "fr");
+  });
+
+  /* download gate */
+  function setGate(on) {
+    unlocked = on;
+    dlBtns.forEach(function (a, i) {
+      if (on) {
+        a.classList.remove("off");
+        a.setAttribute("href", DL_URLS[i]);
+        a.removeAttribute("title");
+        a.removeAttribute("data-i18n");
+        a.removeAttribute("data-i18n-title");
+        a.innerHTML = I18N[curLang()]["dl.btnActive"];
+      } else {
+        a.classList.add("off");
+        a.removeAttribute("href");
+      }
+    });
+  }
+
+  function sha256hex(s) {
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) {
+        return ("0" + b.toString(16)).slice(-2);
+      }).join("");
+    });
+  }
+
+  function tryUnlock() {
+    var input = document.getElementById("dlCode");
+    sha256hex(input.value).then(function (h) {
+      if (h === CODE_HASH) {
+        setGate(true);
+        try { localStorage.setItem("devappp2p-dl", "1"); } catch (e) {}
+        gateMsg.hidden = false;
+        gateMsg.className = "gate-msg ok";
+        gateMsg.textContent = I18N[curLang()]["gate.ok"];
+      } else {
+        gateMsg.hidden = false;
+        gateMsg.className = "gate-msg err";
+        gateMsg.textContent = I18N[curLang()]["gate.error"];
+      }
+      input.value = "";
+      input.focus();
+    });
+  }
+
+  try { if (localStorage.getItem("devappp2p-dl") === "1") setGate(true); } catch (e) {}
+
+  document.getElementById("dlUnlock").addEventListener("click", tryUnlock);
+  document.getElementById("dlCode").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") tryUnlock();
   });
 })();
 </script>
