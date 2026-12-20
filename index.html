@@ -53,6 +53,21 @@
   .nav { display: flex; gap: 22px; margin-left: auto; align-items: center; }
   .nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
   .nav a:hover { color: var(--text); }
+  .lang-btn {
+    flex: none;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    background: none;
+    border: 1px solid var(--hairline);
+    border-radius: 6px;
+    padding: 5px 9px;
+    cursor: pointer;
+    transition: color 120ms ease, border-color 120ms ease;
+  }
+  .lang-btn:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.25); }
   .btn {
     display: inline-block;
     border: 1px solid var(--hairline);
@@ -264,11 +279,12 @@
       DevAppP2P
     </a>
     <nav class="nav">
-      <a href="#how" class="hide-sm">How it works</a>
-      <a href="#features" class="hide-sm">Features</a>
-      <a href="#pricing" class="hide-sm">Pricing</a>
-      <a href="#faq" class="hide-sm">FAQ</a>
-      <a class="btn btn-primary btn-small" href="#download">Download</a>
+      <a href="#how" class="hide-sm" data-i18n="nav.how">How it works</a>
+      <a href="#features" class="hide-sm" data-i18n="nav.features">Features</a>
+      <a href="#pricing" class="hide-sm" data-i18n="nav.pricing">Pricing</a>
+      <a href="#faq" class="hide-sm" data-i18n="nav.faq">FAQ</a>
+      <button id="langBtn" class="lang-btn" type="button">FR</button>
+      <a class="btn btn-primary btn-small" href="#download" data-i18n="nav.download">Download</a>
     </nav>
   </div>
 </header>
@@ -280,16 +296,16 @@
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <p class="label">Peer-to-peer video · v0.2.8 · Windows</p>
-          <h1>Video that lives on its viewers.</h1>
-          <p class="sub">DevAppP2P is a peer-to-peer video app. Every published video is carried by the
+          <p class="label" data-i18n="hero.label">Peer-to-peer video · v0.2.8 · Windows</p>
+          <h1 data-i18n="hero.h1">Video that lives on its viewers.</h1>
+          <p class="sub" data-i18n="hero.sub">DevAppP2P is a peer-to-peer video app. Every published video is carried by the
           people watching it — no central server, no account, no feed algorithm.
           Files stay alive for 72 hours as long as someone keeps watching.</p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#download">Download for Windows</a>
-            <a class="btn" href="#how">How it works</a>
+            <a class="btn btn-primary" href="#download" data-i18n="hero.cta">Download for Windows</a>
+            <a class="btn" href="#how" data-i18n="hero.cta2">How it works</a>
           </div>
-          <p class="hero-note">Free 7-day trial — every feature, no card.</p>
+          <p class="hero-note" data-i18n="hero.note">Free 7-day trial — every feature, no card.</p>
         </div>
         <figure style="margin:0">
           <svg class="diagram" viewBox="0 0 460 340" fill="none" aria-label="Diagram: one video distributed across several peers">
@@ -317,22 +333,22 @@
               <circle cx="230" cy="300" r="14"/>
             </g>
             <g fill="#9b9ba4" font-family="ui-monospace, Consolas, monospace" font-size="10.5">
-              <text x="80"  y="46" text-anchor="middle">peer</text>
-              <text x="380" y="46" text-anchor="middle">peer · 72 h out</text>
-              <text x="230" y="20" text-anchor="middle">peer</text>
-              <text x="60"  y="282" text-anchor="middle">peer</text>
-              <text x="400" y="282" text-anchor="middle">peer</text>
-              <text x="230" y="332" text-anchor="middle">peer</text>
+              <text x="80"  y="46" text-anchor="middle" data-i18n="svg.peer">peer</text>
+              <text x="380" y="46" text-anchor="middle" data-i18n="svg.peerOut">peer · 72 h out</text>
+              <text x="230" y="20" text-anchor="middle" data-i18n="svg.peer">peer</text>
+              <text x="60"  y="282" text-anchor="middle" data-i18n="svg.peer">peer</text>
+              <text x="400" y="282" text-anchor="middle" data-i18n="svg.peer">peer</text>
+              <text x="230" y="332" text-anchor="middle" data-i18n="svg.peer">peer</text>
             </g>
           </svg>
-          <figcaption>Each viewer carries a fragment. Nobody hosts everything — everyone keeps it alive.</figcaption>
+          <figcaption data-i18n="hero.fig">Each viewer carries a fragment. Nobody hosts everything — everyone keeps it alive.</figcaption>
         </figure>
       </div>
       <div class="stats">
-        <div><b class="num">0</b><span>central servers</span></div>
-        <div><b class="num">72 h</b><span>sliding expiry window</span></div>
-        <div><b class="num">≈250 ms</b><span>window up on launch</span></div>
-        <div><b class="num">3 €</b><span>per month after the trial</span></div>
+        <div><b class="num">0</b><span data-i18n="stat.s1">central servers</span></div>
+        <div><b class="num">72 h</b><span data-i18n="stat.s2">sliding expiry window</span></div>
+        <div><b class="num">≈250 ms</b><span data-i18n="stat.s3">window up on launch</span></div>
+        <div><b class="num">3 €</b><span data-i18n="stat.s4">per month after the trial</span></div>
       </div>
     </div>
   </section>
@@ -340,25 +356,25 @@
   <!-- how it works -->
   <section class="section" id="how">
     <div class="wrap">
-      <p class="label">How it works</p>
-      <h2>Three moves, no middleman.</h2>
+      <p class="label" data-i18n="how.label">How it works</p>
+      <h2 data-i18n="how.h2">Three moves, no middleman.</h2>
       <div class="steps">
         <div class="step">
           <span class="idx">01</span>
-          <h3>Publish</h3>
-          <p>Drop an MP4 in the app. It is converted to H.264 when needed, seeded to the swarm,
+          <h3 data-i18n="step1.h">Publish</h3>
+          <p data-i18n="step1.p">Drop an MP4 in the app. It is converted to H.264 when needed, seeded to the swarm,
           and appears in the feed of every connected peer — on your network and across the internet.</p>
         </div>
         <div class="step">
           <span class="idx">02</span>
-          <h3>Watch</h3>
-          <p>Click a video and it streams while it downloads. The built-in player repairs broken
+          <h3 data-i18n="step2.h">Watch</h3>
+          <p data-i18n="step2.p">Click a video and it streams while it downloads. The built-in player repairs broken
           playback by itself and handles multi-language subtitle tracks.</p>
         </div>
         <div class="step">
           <span class="idx">03</span>
-          <h3>Keep it alive</h3>
-          <p>Every video expires after 72 hours. Watching renews it: each viewer holds fragments,
+          <h3 data-i18n="step3.h">Keep it alive</h3>
+          <p data-i18n="step3.p">Every video expires after 72 hours. Watching renews it: each viewer holds fragments,
           so wanted videos survive and ignored ones quietly disappear. Nothing is kept forever, by design.</p>
         </div>
       </div>
@@ -368,41 +384,41 @@
   <!-- features -->
   <section class="section" id="features">
     <div class="wrap">
-      <p class="label">Features</p>
-      <h2>Small app, deliberate choices.</h2>
+      <p class="label" data-i18n="feat.label">Features</p>
+      <h2 data-i18n="feat.h2">Small app, deliberate choices.</h2>
       <div class="features">
         <div class="feature">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <div><b>Sliding 72-hour window</b><span>Every video expires unless people keep watching it. Ephemeral by default.</span></div>
+          <div><b data-i18n="f1b">Sliding 72-hour window</b><span data-i18n="f1s">Every video expires unless people keep watching it. Ephemeral by default.</span></div>
         </div>
         <div class="feature">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v16M16 4v16M3 9h5M16 9h5M3 15h5M16 15h5" stroke="currentColor" stroke-width="2"/></svg>
-          <div><b>Automatic H.264 conversion</b><span>Publish any MP4. If the codec is not playable everywhere, the app re-encodes it on the fly.</span></div>
+          <div><b data-i18n="f2b">Automatic H.264 conversion</b><span data-i18n="f2s">Publish any MP4. If the codec is not playable everywhere, the app re-encodes it on the fly.</span></div>
         </div>
         <div class="feature">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4.5 4.5 0 0 0-6 6L3 18l3 3 5.5-5.5a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.5-3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
-          <div><b>Two-tier playback repair</b><span>The player rebuilds broken streams, and can force a full conversion when a file resists.</span></div>
+          <div><b data-i18n="f3b">Two-tier playback repair</b><span data-i18n="f3s">The player rebuilds broken streams, and can force a full conversion when a file resists.</span></div>
         </div>
         <div class="feature wip">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 14h4M14 14h3M7 10.5h2M11 10.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <div><b>Multi-language subtitles</b><span>Drop SRT files next to the video, one per language. The player switches tracks instantly.</span></div>
-          <span class="wip-tag">In dev</span>
+          <div><b data-i18n="f4b">Multi-language subtitles</b><span data-i18n="f4s">Drop SRT files next to the video, one per language. The player switches tracks instantly.</span></div>
+          <span class="wip-tag" data-i18n="tag.wip">In dev</span>
         </div>
         <div class="feature">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12L16 12h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div><b>Peer health indicator</b><span>A live verdict on every video: enough seeders to watch now, or worth waiting for.</span></div>
+          <div><b data-i18n="f5b">Peer health indicator</b><span data-i18n="f5s">A live verdict on every video: enough seeders to watch now, or worth waiting for.</span></div>
         </div>
         <div class="feature">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
-          <div><b>Light, dark, system</b><span>Themes and an interface in English or French. Pick once, forget about it.</span></div>
+          <div><b data-i18n="f6b">Light, dark, system</b><span data-i18n="f6s">Themes and an interface in English or French. Pick once, forget about it.</span></div>
         </div>
         <div class="feature">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 14h18" stroke="currentColor" stroke-width="2"/><rect x="9" y="16.5" width="6" height="2" rx="1" fill="currentColor"/></svg>
-          <div><b>System tray</b><span>Close the window and the app keeps seeding in the background, out of your way.</span></div>
+          <div><b data-i18n="f7b">System tray</b><span data-i18n="f7s">Close the window and the app keeps seeding in the background, out of your way.</span></div>
         </div>
         <div class="feature">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 11l8-8M16 3h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div><b>No account</b><span>A local identity is generated at first launch. No email, no profile, ever.</span></div>
+          <div><b data-i18n="f8b">No account</b><span data-i18n="f8s">A local identity is generated at first launch. No email, no profile, ever.</span></div>
         </div>
       </div>
     </div>
@@ -411,21 +427,21 @@
   <!-- privacy + tech -->
   <section class="section" id="privacy">
     <div class="wrap">
-      <p class="label">Privacy &amp; engineering</p>
-      <h2>No account. No tracking. No cloud.</h2>
+      <p class="label" data-i18n="priv.label">Privacy &amp; engineering</p>
+      <h2 data-i18n="priv.h2">No account. No tracking. No cloud.</h2>
       <div class="two-col">
         <div>
-          <p class="muted">DevAppP2P never asks for an email, a phone number or a profile. Your identity is a
+          <p class="muted" data-i18n="priv.p1">DevAppP2P never asks for an email, a phone number or a profile. Your identity is a
           random key generated on your machine at first launch. Videos are distributed BitTorrent-style,
           which means files travel directly between viewers, not through us — there is no “us” to travel through.</p>
-          <p class="note"><b>One honest note.</b> Like any torrent, your IP address is visible to the peers you
+          <p class="note" data-i18n="priv.n1"><b>One honest note.</b> Like any torrent, your IP address is visible to the peers you
           exchange data with. That is how peer-to-peer works. We will not pretend otherwise.</p>
         </div>
         <div>
-          <p class="muted">The interface runs on Electron; the hot paths — video file inspection, download-range
+          <p class="muted" data-i18n="priv.p2">The interface runs on Electron; the hot paths — video file inspection, download-range
           computation, fragment scanning and peer health — live in a native Rust module. The window comes up
           in about a quarter of a second on a mid-range laptop, and the app idles at a trickle.</p>
-          <p class="note"><b>Payments.</b> Billing goes through Stripe on a separate license server.
+          <p class="note" data-i18n="priv.n2"><b>Payments.</b> Billing goes through Stripe on a separate license server.
           The app itself never contains a payment key — an installed copy cannot leak one.</p>
         </div>
       </div>
@@ -435,15 +451,15 @@
   <!-- pricing -->
   <section class="section" id="pricing">
     <div class="wrap">
-      <p class="label">Pricing</p>
-      <h2>Free to try. 3 € to keep.</h2>
+      <p class="label" data-i18n="price.label">Pricing</p>
+      <h2 data-i18n="price.h2">Free to try. 3 € to keep.</h2>
       <div class="plan">
-        <div class="price"><b>3 €</b><span>/ month after a 7-day free trial</span></div>
+        <div class="price"><b>3 €</b><span data-i18n="price.span">/ month after a 7-day free trial</span></div>
         <ul>
-          <li>Trial: the full app, every feature, no card required</li>
-          <li>Subscription billed through Stripe, bound to your device key</li>
-          <li>Cancel whenever you want — the app tells you plainly what locks and what does not</li>
-          <li>The fee keeps development running: conversion, repair and discovery are not free to build</li>
+          <li data-i18n="price.l1">Trial: the full app, every feature, no card required</li>
+          <li data-i18n="price.l2">Subscription billed through Stripe, bound to your device key</li>
+          <li data-i18n="price.l3">Cancel whenever you want — the app tells you plainly what locks and what does not</li>
+          <li data-i18n="price.l4">The fee keeps development running: conversion, repair and discovery are not free to build</li>
         </ul>
       </div>
     </div>
@@ -452,35 +468,35 @@
   <!-- download -->
   <section class="section" id="download">
     <div class="wrap">
-      <p class="label">Download</p>
-      <h2>Get DevAppP2P</h2>
-      <p class="muted num">v0.2.8 · released 2026-12-20 · Windows 10/11, 64-bit</p>
+      <p class="label" data-i18n="dl.label">Download</p>
+      <h2 data-i18n="dl.h2">Get DevAppP2P</h2>
+      <p class="muted num" data-i18n="dl.sub">v0.2.8 · released 2026-12-20 · Windows 10/11, 64-bit</p>
 
       <div class="dl-row">
-        <span class="tag">Installer · recommended</span>
+        <span class="tag" data-i18n="dl.tag1">Installer · recommended</span>
         <div class="meta">
-          <b>DevAppP2P Setup</b>
-          <span class="file">DevAppP2P.Setup.exe — installs the app, creates the shortcut, uninstalls cleanly</span>
+          <b data-i18n="dl.b1">DevAppP2P Setup</b>
+          <span class="file" data-i18n="dl.file1">DevAppP2P.Setup.exe — installs the app, creates the shortcut, uninstalls cleanly</span>
         </div>
         <span class="size num">115 MB</span>
-        <span class="btn btn-primary off" title="In dev">Download<i class="wip-tag">In dev</i></span>
+        <span class="btn btn-primary off" data-i18n="dl.btn" data-i18n-title="tag.wip" title="In dev">Download<i class="wip-tag">In dev</i></span>
       </div>
 
       <div class="dl-row">
-        <span class="tag">Portable</span>
+        <span class="tag" data-i18n="dl.tag2">Portable</span>
         <div class="meta">
-          <b>DevAppP2P Portable</b>
-          <span class="file">DevAppP2P.exe — one file, no install, runs from anywhere</span>
+          <b data-i18n="dl.b2">DevAppP2P Portable</b>
+          <span class="file" data-i18n="dl.file2">DevAppP2P.exe — one file, no install, runs from anywhere</span>
         </div>
         <span class="size num">105 MB</span>
-        <span class="btn off" title="In dev">Download<i class="wip-tag">In dev</i></span>
+        <span class="btn off" data-i18n="dl.btn" data-i18n-title="tag.wip" title="In dev">Download<i class="wip-tag">In dev</i></span>
       </div>
 
       <div class="hashes">
-        SHA-256 (installer): <b>04c3bca9f247e10bf4f60cb7048c158dd63ec7a3ba04d80eb9d8bfd3a7bbfeec</b><br>
-        SHA-256 (portable): <b>148e2df60017a17cf61fd6406e9be25ad5cae0867180200f91e00ce65573dd8b</b>
+        <span data-i18n="hash.i">SHA-256 (installer):</span> <b>04c3bca9f247e10bf4f60cb7048c158dd63ec7a3ba04d80eb9d8bfd3a7bbfeec</b><br>
+        <span data-i18n="hash.p">SHA-256 (portable):</span> <b>148e2df60017a17cf61fd6406e9be25ad5cae0867180200f91e00ce65573dd8b</b>
       </div>
-      <p class="sign-note">The executable is not code-signed yet, so Windows SmartScreen may warn on first run:
+      <p class="sign-note" data-i18n="dl.sign">The executable is not code-signed yet, so Windows SmartScreen may warn on first run:
       choose “More info”, then “Run anyway”. Code signing is on the roadmap.</p>
     </div>
   </section>
@@ -488,40 +504,40 @@
   <!-- faq -->
   <section class="section" id="faq">
     <div class="wrap">
-      <p class="label">FAQ</p>
-      <h2>Straight answers.</h2>
+      <p class="label" data-i18n="faq.label">FAQ</p>
+      <h2 data-i18n="faq.h2">Straight answers.</h2>
       <div style="margin-top: 32px">
         <details>
-          <summary>Do I need an account?</summary>
-          <p>No. The app generates a local identity at first launch and stores it on your machine.
+          <summary data-i18n="faq.q1">Do I need an account?</summary>
+          <p data-i18n="faq.a1">No. The app generates a local identity at first launch and stores it on your machine.
           There is no signup, no email verification, no password to forget.</p>
         </details>
         <details>
-          <summary>What happens to a video after 72 hours?</summary>
-          <p>It disappears from every feed. If people were still watching it recently, its fragments keep
+          <summary data-i18n="faq.q2">What happens to a video after 72 hours?</summary>
+          <p data-i18n="faq.a2">It disappears from every feed. If people were still watching it recently, its fragments keep
           circulating between peers and re-publishing is instant; otherwise the video is simply gone —
           that is the point of an ephemeral network.</p>
         </details>
         <details>
-          <summary>Who can see my IP address?</summary>
-          <p>The peers you exchange video data with, like on any torrent network. The app works without an
+          <summary data-i18n="faq.q3">Who can see my IP address?</summary>
+          <p data-i18n="faq.a3">The peers you exchange video data with, like on any torrent network. The app works without an
           account, so there is no profile to link the address to — but the exchange itself is visible
           to its participants.</p>
         </details>
         <details>
-          <summary>Why is Windows warning me about the installer?</summary>
-          <p>The executable is not code-signed yet — signing certificates cost money and are planned.
+          <summary data-i18n="faq.q4">Why is Windows warning me about the installer?</summary>
+          <p data-i18n="faq.a4">The executable is not code-signed yet — signing certificates cost money and are planned.
           SmartScreen reacts to unknown publishers, not to detected threats. You can check the SHA-256
           checksums published above against the file you downloaded.</p>
         </details>
         <details>
-          <summary>Does it work without internet?</summary>
-          <p>On a local network, yes: peers discover each other automatically and videos travel directly.
+          <summary data-i18n="faq.q5">Does it work without internet?</summary>
+          <p data-i18n="faq.a5">On a local network, yes: peers discover each other automatically and videos travel directly.
           Across the internet, the swarm needs connectivity — that is the medium it travels over.</p>
         </details>
         <details>
-          <summary>How do I publish a video?</summary>
-          <p>Drag an MP4 into the app, pick a category, publish. For subtitles, put SRT files next to the
+          <summary data-i18n="faq.q6">How do I publish a video?</summary>
+          <p data-i18n="faq.a6">Drag an MP4 into the app, pick a category, publish. For subtitles, put SRT files next to the
           video with the language in the filename — the app picks them up as switchable tracks.</p>
         </details>
       </div>
@@ -531,14 +547,14 @@
   <!-- terms -->
   <section class="section" id="terms">
     <div class="wrap">
-      <p class="label">Terms of use</p>
-      <h2>The short version.</h2>
-      <p class="muted" style="max-width: 78ch">DevAppP2P is an ephemeral video network. Videos exist only while peers
+      <p class="label" data-i18n="terms.label">Terms of use</p>
+      <h2 data-i18n="terms.h2">The short version.</h2>
+      <p class="muted" style="max-width: 78ch" data-i18n="terms.p1">DevAppP2P is an ephemeral video network. Videos exist only while peers
       keep them, and expire after 72 hours. The network is a collective memory, not a vault: a video that disappeared
       may still have been copied before it expired.</p>
-      <p class="muted" style="max-width: 78ch">You are responsible for what you publish. Only share videos you have the
+      <p class="muted" style="max-width: 78ch" data-i18n="terms.p2">You are responsible for what you publish. Only share videos you have the
       right to share. Content that breaks the community guidelines is removed from the feed.</p>
-      <p class="muted" style="max-width: 78ch">The app is provided as is, with no warranty. Using the network —
+      <p class="muted" style="max-width: 78ch" data-i18n="terms.p3">The app is provided as is, with no warranty. Using the network —
       publishing, watching, keeping fragments alive — happens directly between peers.</p>
     </div>
   </section>
@@ -550,44 +566,294 @@
           <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#5B2EE5"/><text x="32" y="41" font-family="Segoe UI, sans-serif" font-size="21" font-weight="700" fill="white" text-anchor="middle">P2P</text></svg>
           DevAppP2P
         </a>
-        <a class="foot-link" href="#how">
+        <a class="foot-link" href="#how" data-i18n="foot.about">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
           About DevAppP2P
         </a>
-        <a class="foot-link" href="#download">
+        <a class="foot-link" href="#download" data-i18n="foot.download">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8 11l4 4 4-4M5 20h14"/></svg>
           Download
         </a>
       </div>
       <div class="foot-col">
-        <b>Community</b>
-        <a class="foot-link" href="https://discord.gg/fYESwEPAmG" target="_blank" rel="noopener">
+        <b data-i18n="foot.community">Community</b>
+        <a class="foot-link" href="https://discord.gg/fYESwEPAmG" target="_blank" rel="noopener" data-i18n="foot.discord">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.5-2.5A8 8 0 1 1 21 12z"/></svg>
           Discord
         </a>
-        <a class="foot-link" href="#pricing">
+        <a class="foot-link" href="#pricing" data-i18n="foot.fees">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h12M4 14h9M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12a7.9 7.9 0 0 0 7.8 8 7.7 7.7 0 0 0 5.2-2"/></svg>
           Our fees
         </a>
       </div>
       <div class="foot-col">
-        <b>Information</b>
-        <a class="foot-link" href="#privacy">
+        <b data-i18n="foot.info">Information</b>
+        <a class="foot-link" href="#privacy" data-i18n="foot.privacy">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-3-7-9V6l7-2.5L19 6v6c0 6-7 9-7 9z"/></svg>
           Privacy
         </a>
-        <a class="foot-link" href="#terms">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+        <a class="foot-link" href="#terms" data-i18n="foot.terms">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
           Terms of use
         </a>
       </div>
     </div>
     <div class="wrap foot-bottom">
-      <span class="muted">Peer-to-peer video. No platform in the middle.</span>
-      <span class="muted num">Made by Brazo · v0.2.8 · © 2026</span>
+      <span class="muted" data-i18n="foot.tagline">Peer-to-peer video. No platform in the middle.</span>
+      <span class="muted num" data-i18n="foot.made">Made by Brazo · v0.2.8 · © 2026</span>
     </div>
   </footer>
 
 </main>
+
+<script>
+(function () {
+  "use strict";
+  var I18N = {
+    en: {
+      "meta.title": "DevAppP2P — video that lives on its viewers",
+      "meta.desc": "DevAppP2P is a peer-to-peer video app. Every published video is carried by the people watching it — no central server, no account, no algorithm. Free 7-day trial, then 3 EUR/month.",
+      "nav.how": "How it works",
+      "nav.features": "Features",
+      "nav.pricing": "Pricing",
+      "nav.faq": "FAQ",
+      "nav.download": "Download",
+      "hero.label": "Peer-to-peer video · v0.2.8 · Windows",
+      "hero.h1": "Video that lives on its viewers.",
+      "hero.sub": "DevAppP2P is a peer-to-peer video app. Every published video is carried by the people watching it — no central server, no account, no feed algorithm. Files stay alive for 72 hours as long as someone keeps watching.",
+      "hero.cta": "Download for Windows",
+      "hero.cta2": "How it works",
+      "hero.note": "Free 7-day trial — every feature, no card.",
+      "hero.fig": "Each viewer carries a fragment. Nobody hosts everything — everyone keeps it alive.",
+      "svg.peer": "peer",
+      "svg.peerOut": "peer · 72 h out",
+      "stat.s1": "central servers",
+      "stat.s2": "sliding expiry window",
+      "stat.s3": "window up on launch",
+      "stat.s4": "per month after the trial",
+      "how.label": "How it works",
+      "how.h2": "Three moves, no middleman.",
+      "step1.h": "Publish",
+      "step1.p": "Drop an MP4 in the app. It is converted to H.264 when needed, seeded to the swarm, and appears in the feed of every connected peer — on your network and across the internet.",
+      "step2.h": "Watch",
+      "step2.p": "Click a video and it streams while it downloads. The built-in player repairs broken playback by itself and handles multi-language subtitle tracks.",
+      "step3.h": "Keep it alive",
+      "step3.p": "Every video expires after 72 hours. Watching renews it: each viewer holds fragments, so wanted videos survive and ignored ones quietly disappear. Nothing is kept forever, by design.",
+      "feat.label": "Features",
+      "feat.h2": "Small app, deliberate choices.",
+      "f1b": "Sliding 72-hour window",
+      "f1s": "Every video expires unless people keep watching it. Ephemeral by default.",
+      "f2b": "Automatic H.264 conversion",
+      "f2s": "Publish any MP4. If the codec is not playable everywhere, the app re-encodes it on the fly.",
+      "f3b": "Two-tier playback repair",
+      "f3s": "The player rebuilds broken streams, and can force a full conversion when a file resists.",
+      "f4b": "Multi-language subtitles",
+      "f4s": "Drop SRT files next to the video, one per language. The player switches tracks instantly.",
+      "f5b": "Peer health indicator",
+      "f5s": "A live verdict on every video: enough seeders to watch now, or worth waiting for.",
+      "f6b": "Light, dark, system",
+      "f6s": "Themes and an interface in English or French. Pick once, forget about it.",
+      "f7b": "System tray",
+      "f7s": "Close the window and the app keeps seeding in the background, out of your way.",
+      "f8b": "No account",
+      "f8s": "A local identity is generated at first launch. No email, no profile, ever.",
+      "tag.wip": "In dev",
+      "priv.label": "Privacy &amp; engineering",
+      "priv.h2": "No account. No tracking. No cloud.",
+      "priv.p1": "DevAppP2P never asks for an email, a phone number or a profile. Your identity is a random key generated on your machine at first launch. Videos are distributed BitTorrent-style, which means files travel directly between viewers, not through us — there is no “us” to travel through.",
+      "priv.n1": "<b>One honest note.</b> Like any torrent, your IP address is visible to the peers you exchange data with. That is how peer-to-peer works. We will not pretend otherwise.",
+      "priv.p2": "The interface runs on Electron; the hot paths — video file inspection, download-range computation, fragment scanning and peer health — live in a native Rust module. The window comes up in about a quarter of a second on a mid-range laptop, and the app idles at a trickle.",
+      "priv.n2": "<b>Payments.</b> Billing goes through Stripe on a separate license server. The app itself never contains a payment key — an installed copy cannot leak one.",
+      "price.label": "Pricing",
+      "price.h2": "Free to try. 3 € to keep.",
+      "price.span": "/ month after a 7-day free trial",
+      "price.l1": "Trial: the full app, every feature, no card required",
+      "price.l2": "Subscription billed through Stripe, bound to your device key",
+      "price.l3": "Cancel whenever you want — the app tells you plainly what locks and what does not",
+      "price.l4": "The fee keeps development running: conversion, repair and discovery are not free to build",
+      "dl.label": "Download",
+      "dl.h2": "Get DevAppP2P",
+      "dl.sub": "v0.2.8 · released 2026-12-20 · Windows 10/11, 64-bit",
+      "dl.tag1": "Installer · recommended",
+      "dl.b1": "DevAppP2P Setup",
+      "dl.file1": "DevAppP2P.Setup.exe — installs the app, creates the shortcut, uninstalls cleanly",
+      "dl.tag2": "Portable",
+      "dl.b2": "DevAppP2P Portable",
+      "dl.file2": "DevAppP2P.exe — one file, no install, runs from anywhere",
+      "dl.btn": "Download<i class=\"wip-tag\">In dev</i>",
+      "hash.i": "SHA-256 (installer):",
+      "hash.p": "SHA-256 (portable):",
+      "dl.sign": "The executable is not code-signed yet, so Windows SmartScreen may warn on first run: choose “More info”, then “Run anyway”. Code signing is on the roadmap.",
+      "faq.label": "FAQ",
+      "faq.h2": "Straight answers.",
+      "faq.q1": "Do I need an account?",
+      "faq.a1": "No. The app generates a local identity at first launch and stores it on your machine. There is no signup, no email verification, no password to forget.",
+      "faq.q2": "What happens to a video after 72 hours?",
+      "faq.a2": "It disappears from every feed. If people were still watching it recently, its fragments keep circulating between peers and re-publishing is instant; otherwise the video is simply gone — that is the point of an ephemeral network.",
+      "faq.q3": "Who can see my IP address?",
+      "faq.a3": "The peers you exchange video data with, like on any torrent network. The app works without an account, so there is no profile to link the address to — but the exchange itself is visible to its participants.",
+      "faq.q4": "Why is Windows warning me about the installer?",
+      "faq.a4": "The executable is not code-signed yet — signing certificates cost money and are planned. SmartScreen reacts to unknown publishers, not to detected threats. You can check the SHA-256 checksums published above against the file you downloaded.",
+      "faq.q5": "Does it work without internet?",
+      "faq.a5": "On a local network, yes: peers discover each other automatically and videos travel directly. Across the internet, the swarm needs connectivity — that is the medium it travels over.",
+      "faq.q6": "How do I publish a video?",
+      "faq.a6": "Drag an MP4 into the app, pick a category, publish. For subtitles, put SRT files next to the video with the language in the filename — the app picks them up as switchable tracks.",
+      "terms.label": "Terms of use",
+      "terms.h2": "The short version.",
+      "terms.p1": "DevAppP2P is an ephemeral video network. Videos exist only while peers keep them, and expire after 72 hours. The network is a collective memory, not a vault: a video that disappeared may still have been copied before it expired.",
+      "terms.p2": "You are responsible for what you publish. Only share videos you have the right to share. Content that breaks the community guidelines is removed from the feed.",
+      "terms.p3": "The app is provided as is, with no warranty. Using the network — publishing, watching, keeping fragments alive — happens directly between peers.",
+      "foot.about": "About DevAppP2P",
+      "foot.download": "Download",
+      "foot.community": "Community",
+      "foot.discord": "Discord",
+      "foot.fees": "Our fees",
+      "foot.info": "Information",
+      "foot.privacy": "Privacy",
+      "foot.terms": "Terms of use",
+      "foot.tagline": "Peer-to-peer video. No platform in the middle.",
+      "foot.made": "Made by Brazo · v0.2.8 · © 2026"
+    },
+    fr: {
+      "meta.title": "DevAppP2P — des vidéos qui vivent grâce à leurs spectateurs",
+      "meta.desc": "DevAppP2P est une application vidéo pair-à-pair. Chaque vidéo publiée est portée par ceux qui la regardent — sans serveur central, sans compte, sans algorithme. Essai gratuit de 7 jours, puis 3 €/mois.",
+      "nav.how": "Fonctionnement",
+      "nav.features": "Fonctionnalités",
+      "nav.pricing": "Tarifs",
+      "nav.faq": "FAQ",
+      "nav.download": "Télécharger",
+      "hero.label": "Vidéo pair-à-pair · v0.2.8 · Windows",
+      "hero.h1": "Des vidéos qui vivent grâce à leurs spectateurs.",
+      "hero.sub": "DevAppP2P est une application vidéo pair-à-pair. Chaque vidéo publiée est portée par les personnes qui la regardent — pas de serveur central, pas de compte, pas d'algorithme de fil. Les fichiers restent en vie 72 heures tant que quelqu'un continue de les regarder.",
+      "hero.cta": "Télécharger pour Windows",
+      "hero.cta2": "Comment ça marche",
+      "hero.note": "Essai gratuit de 7 jours — toutes les fonctionnalités, sans carte bancaire.",
+      "hero.fig": "Chaque spectateur porte un fragment. Personne n'héberge tout — chacun garde la vidéo en vie.",
+      "svg.peer": "pair",
+      "svg.peerOut": "pair · absent depuis 72 h",
+      "stat.s1": "serveurs centraux",
+      "stat.s2": "fenêtre d'expiration glissante",
+      "stat.s3": "fenêtre affichée au lancement",
+      "stat.s4": "par mois après l'essai",
+      "how.label": "Fonctionnement",
+      "how.h2": "Trois gestes, aucun intermédiaire.",
+      "step1.h": "Publier",
+      "step1.p": "Déposez un MP4 dans l'application. Il est converti en H.264 si besoin, mis en partage dans le swarm, et apparaît dans le fil de chaque pair connecté — sur votre réseau comme à travers Internet.",
+      "step2.h": "Regarder",
+      "step2.p": "Cliquez sur une vidéo : elle se lit pendant qu'elle se télécharge. Le lecteur intégré répare seul les lectures cassées et gère les pistes de sous-titres multilingues.",
+      "step3.h": "La garder en vie",
+      "step3.p": "Chaque vidéo expire après 72 heures. La regarder la renouvelle : chaque spectateur conserve des fragments, donc les vidéos voulues survivent et les ignorées disparaissent tranquillement. Rien n'est gardé pour toujours, c'est voulu.",
+      "feat.label": "Fonctionnalités",
+      "feat.h2": "Une petite application, des choix assumés.",
+      "f1b": "Fenêtre glissante de 72 heures",
+      "f1s": "Chaque vidéo expire si personne ne la regarde. Éphémère par défaut.",
+      "f2b": "Conversion H.264 automatique",
+      "f2s": "Publiez n'importe quel MP4. Si le codec n'est pas lisible partout, l'application le ré-encode à la volée.",
+      "f3b": "Réparation de lecture à deux niveaux",
+      "f3s": "Le lecteur reconstruit les flux cassés et peut forcer une conversion complète quand un fichier résiste.",
+      "f4b": "Sous-titres multilingues",
+      "f4s": "Déposez des fichiers SRT à côté de la vidéo, un par langue. Le lecteur change de piste instantanément.",
+      "f5b": "Indicateur de santé des pairs",
+      "f5s": "Un verdict en direct sur chaque vidéo : assez de sources pour regarder tout de suite, ou mieux vaut attendre.",
+      "f6b": "Clair, sombre, système",
+      "f6s": "Des thèmes et une interface en anglais ou en français. On choisit une fois, on n'y pense plus.",
+      "f7b": "Zone de notification",
+      "f7s": "Fermez la fenêtre : l'application continue de partager en arrière-plan, sans vous gêner.",
+      "f8b": "Sans compte",
+      "f8s": "Une identité locale est générée au premier lancement. Pas d'e-mail, pas de profil, jamais.",
+      "tag.wip": "En dev",
+      "priv.label": "Vie privée et ingénierie",
+      "priv.h2": "Pas de compte. Pas de traçage. Pas de cloud.",
+      "priv.p1": "DevAppP2P ne demande jamais d'e-mail, de numéro de téléphone ou de profil. Votre identité est une clé aléatoire générée sur votre machine au premier lancement. Les vidéos sont distribuées à la manière de BitTorrent : les fichiers voyagent directement entre les spectateurs, pas à travers nous — il n'y a d'ailleurs pas de « nous » à travers qui passer.",
+      "priv.n1": "<b>Une note honnête.</b> Comme sur tout torrent, votre adresse IP est visible des pairs avec qui vous échangez des données. C'est ainsi que fonctionne le pair-à-pair. Nous ne prétendrons pas le contraire.",
+      "priv.p2": "L'interface repose sur Electron ; les chemins critiques — inspection des fichiers vidéo, calcul des plages de téléchargement, analyse des fragments, santé des pairs — vivent dans un module natif en Rust. La fenêtre s'ouvre en un quart de seconde sur un portable de gamme moyenne, et l'application consomme un filet d'air au repos.",
+      "priv.n2": "<b>Paiements.</b> La facturation passe par Stripe, sur un serveur de licences séparé. L'application elle-même ne contient jamais de clé de paiement — une copie installée ne peut pas en faire fuiter une.",
+      "price.label": "Tarifs",
+      "price.h2": "Gratuit à l'essai. 3 € pour rester.",
+      "price.span": "/ mois après 7 jours d'essai gratuits",
+      "price.l1": "Essai : l'application complète, toutes les fonctionnalités, sans carte bancaire",
+      "price.l2": "Abonnement facturé via Stripe, lié à la clé de votre appareil",
+      "price.l3": "Annulation à tout moment — l'application dit clairement ce qui se verrouille et ce qui reste",
+      "price.l4": "Ce tarif fait tourner le développement : conversion, réparation et découverte ne sont pas gratuites à construire",
+      "dl.label": "Téléchargement",
+      "dl.h2": "Obtenir DevAppP2P",
+      "dl.sub": "v0.2.8 · publié le 2026-12-20 · Windows 10/11, 64 bits",
+      "dl.tag1": "Installateur · recommandé",
+      "dl.b1": "DevAppP2P Setup",
+      "dl.file1": "DevAppP2P.Setup.exe — installe l'application, crée le raccourci, se désinstalle proprement",
+      "dl.tag2": "Portable",
+      "dl.b2": "DevAppP2P Portable",
+      "dl.file2": "DevAppP2P.exe — un seul fichier, sans installation, fonctionne partout",
+      "dl.btn": "Télécharger<i class=\"wip-tag\">En dev</i>",
+      "hash.i": "SHA-256 (installateur) :",
+      "hash.p": "SHA-256 (portable) :",
+      "dl.sign": "L'exécutable n'est pas encore signé ; Windows SmartScreen peut donc afficher un avertissement au premier lancement : choisissez « Plus d'infos », puis « Exécuter quand même ». La signature de code est prévue.",
+      "faq.label": "FAQ",
+      "faq.h2": "Des réponses directes.",
+      "faq.q1": "Ai-je besoin d'un compte ?",
+      "faq.a1": "Non. L'application génère une identité locale au premier lancement et la stocke sur votre machine. Pas d'inscription, pas de vérification d'e-mail, pas de mot de passe à oublier.",
+      "faq.q2": "Que devient une vidéo après 72 heures ?",
+      "faq.a2": "Elle disparaît de tous les fils. Si des gens la regardaient encore récemment, ses fragments continuent de circuler entre pairs et la republication est instantanée ; sinon la vidéo est simplement partie — c'est le principe d'un réseau éphémère.",
+      "faq.q3": "Qui peut voir mon adresse IP ?",
+      "faq.a3": "Les pairs avec qui vous échangez des données vidéo, comme sur tout réseau torrent. L'application fonctionne sans compte, donc il n'y a aucun profil auquel rattacher l'adresse — mais l'échange lui-même reste visible de ses participants.",
+      "faq.q4": "Pourquoi Windows me met en garde sur l'installateur ?",
+      "faq.a4": "L'exécutable n'est pas encore signé — les certificats coûtent de l'argent et sont prévus. SmartScreen réagit aux éditeurs inconnus, pas à des menaces détectées. Vous pouvez comparer les sommes SHA-256 publiées plus haut avec le fichier téléchargé.",
+      "faq.q5": "Ça fonctionne sans Internet ?",
+      "faq.a5": "Sur un réseau local, oui : les pairs se découvrent automatiquement et les vidéos voyagent en direct. À travers Internet, le swarm a besoin de connectivité — c'est le milieu dans lequel il voyage.",
+      "faq.q6": "Comment publier une vidéo ?",
+      "faq.a6": "Glissez un MP4 dans l'application, choisissez une catégorie, publiez. Pour les sous-titres, placez des fichiers SRT à côté de la vidéo avec la langue dans le nom du fichier — l'application les reprend comme pistes commutables.",
+      "terms.label": "Conditions d'utilisation",
+      "terms.h2": "La version courte.",
+      "terms.p1": "DevAppP2P est un réseau vidéo éphémère. Les vidéos n'existent que tant que des pairs les gardent, et expirent après 72 heures. Le réseau est une mémoire collective, pas un coffre-fort : une vidéo disparue a pu être copiée avant son expiration.",
+      "terms.p2": "Vous êtes responsable de ce que vous publiez. Ne partagez que des vidéos que vous avez le droit de partager. Le contenu qui enfreint les règles de la communauté est retiré du fil.",
+      "terms.p3": "L'application est fournie telle quelle, sans garantie. L'utilisation du réseau — publier, regarder, garder des fragments en vie — se fait directement entre pairs.",
+      "foot.about": "À propos de DevAppP2P",
+      "foot.download": "Télécharger",
+      "foot.community": "Communauté",
+      "foot.discord": "Discord",
+      "foot.fees": "Nos tarifs",
+      "foot.info": "Informations",
+      "foot.privacy": "Confidentialité",
+      "foot.terms": "Conditions d'utilisation",
+      "foot.tagline": "Vidéo pair-à-pair. Aucune plateforme au milieu.",
+      "foot.made": "Conçu par Brazo · v0.2.8 · © 2026"
+    }
+  };
+
+  var html = document.documentElement;
+  var metaDesc = document.querySelector('meta[name="description"]');
+  var btn = document.getElementById("langBtn");
+
+  function apply(lang) {
+    var dict = I18N[lang] || I18N.en;
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n");
+      if (dict[k] != null) el.innerHTML = dict[k];
+    });
+    document.querySelectorAll("[data-i18n-title]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-title");
+      if (dict[k] != null) el.setAttribute("title", dict[k]);
+    });
+    html.setAttribute("lang", lang);
+    document.title = dict["meta.title"];
+    if (metaDesc) metaDesc.setAttribute("content", dict["meta.desc"]);
+    btn.textContent = lang === "fr" ? "EN" : "FR";
+    btn.setAttribute("aria-label", lang === "fr" ? "Switch to English" : "Passer en français");
+    try { localStorage.setItem("devappp2p-lang", lang); } catch (e) {}
+  }
+
+  var saved = null;
+  try { saved = localStorage.getItem("devappp2p-lang"); } catch (e) {}
+  var initial = (saved === "fr" || saved === "en")
+    ? saved
+    : ((navigator.language || "").toLowerCase().indexOf("fr") === 0 ? "fr" : "en");
+  apply(initial);
+
+  btn.addEventListener("click", function () {
+    var cur = html.getAttribute("lang") === "fr" ? "fr" : "en";
+    apply(cur === "fr" ? "en" : "fr");
+  });
+})();
+</script>
 </body>
 </html>
