@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevAppP2P — video that lives on its viewers</title>
+<meta name="description" content="DevAppP2P is a peer-to-peer video app. Every published video is carried by the people watching it — no central server, no account, no algorithm. Free 7-day trial, then 3 EUR/month.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%235B2EE5'/%3E%3Ctext x='32' y='41' font-family='Segoe UI, sans-serif' font-size='21' font-weight='700' fill='white' text-anchor='middle'%3EP2P%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0b0b0d;
+    --surface: #131316;
+    --text: #f1f1f3;
+    --muted: #9b9ba4;
+    --accent: #5b2ee5;
+    --accent-soft: #9b86ff;
+    --hairline: rgba(255, 255, 255, 0.09);
+    --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 24px; }
+  section { border-top: 1px solid var(--hairline); }
+  h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0; }
+  h2 { font-size: 30px; margin-bottom: 10px; }
+  p { margin: 0 0 14px; }
+  a { color: inherit; }
+  .label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-soft);
+    margin: 0 0 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .muted { color: var(--muted); }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* top bar */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(11, 11, 13, 0.86); backdrop-filter: blur(8px); border-bottom: 1px solid var(--hairline); }
+  .bar { display: flex; align-items: center; gap: 28px; height: 62px; }
+  .wordmark { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; }
+  .nav { display: flex; gap: 22px; margin-left: auto; align-items: center; }
+  .nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+  .nav a:hover { color: var(--text); }
+  .btn {
+    display: inline-block;
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 120ms ease, border-color 120ms ease;
+  }
+  .btn:hover { border-color: rgba(255, 255, 255, 0.25); }
+  .btn-primary { background: var(--text); color: #0b0b0d; border-color: transparent; }
+  .btn-primary:hover { background: #ffffff; border-color: transparent; }
+  .btn-small { padding: 7px 14px; font-size: 13px; }
+  :focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+
+  /* hero */
+  .hero { border-top: none; padding: 84px 0 64px; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; align-items: center; }
+  .hero h1 { font-size: 52px; font-weight: 650; max-width: 12ch; }
+  .hero .sub { font-size: 17.5px; color: var(--muted); max-width: 54ch; margin: 18px 0 30px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-actions .btn { padding: 13px 22px; font-size: 15px; }
+  .hero-note { margin-top: 10px; font-size: 13px; color: var(--muted); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); margin-top: 64px; }
+  .stats > div { padding: 20px 24px 20px 0; }
+  .stats > div + div { border-left: 1px solid var(--hairline); padding-left: 24px; }
+  .stats b { display: block; font-size: 26px; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .stats span { font-size: 13px; color: var(--muted); }
+  .diagram { width: 100%; height: auto; }
+  .diagram figcaption { font-size: 12.5px; color: var(--muted); text-align: center; margin-top: 12px; }
+
+  /* sections */
+  .section { padding: 72px 0; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 40px; counter-reset: step; }
+  .step .idx { font-family: var(--mono); font-size: 13px; color: var(--accent-soft); }
+  .step h3 { font-size: 19px; margin: 10px 0 8px; }
+  .step p { font-size: 14.5px; color: var(--muted); margin: 0; }
+
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 0 56px; margin-top: 36px; }
+  .feature { display: flex; gap: 14px; padding: 20px 0; border-top: 1px solid var(--hairline); position: relative; }
+  .feature svg { flex: none; width: 20px; height: 20px; color: var(--accent-soft); margin-top: 2px; }
+  .feature b { display: block; font-size: 15px; font-weight: 600; }
+  .feature span { font-size: 13.5px; color: var(--muted); }
+  .feature.wip { opacity: 0.55; }
+  .wip-tag {
+    position: absolute;
+    right: 0;
+    bottom: 14px;
+    font-size: 10px;
+    color: var(--muted);
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    padding: 1px 6px;
+  }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 36px; }
+  .note { border-left: 2px solid var(--accent); padding-left: 16px; color: var(--muted); font-size: 14.5px; }
+  .note b { color: var(--text); }
+
+  /* pricing */
+  .plan { border: 1px solid var(--hairline); border-radius: 12px; background: var(--surface); padding: 28px; margin-top: 36px; max-width: 640px; }
+  .plan .price { display: flex; align-items: baseline; gap: 12px; }
+  .plan .price b { font-size: 40px; font-weight: 650; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .plan .price span { color: var(--muted); }
+  .plan ul { margin: 20px 0 0; padding: 0; list-style: none; }
+  .plan li { padding: 8px 0; border-top: 1px solid var(--hairline); font-size: 14.5px; color: var(--muted); }
+  .plan li::before { content: "—"; margin-right: 10px; color: var(--accent-soft); }
+
+  /* download */
+  .dl-row { display: flex; align-items: center; gap: 18px; border: 1px solid var(--hairline); border-radius: 12px; padding: 20px 24px; margin-top: 16px; }
+  .dl-row .meta { flex: 1; min-width: 0; }
+  .dl-row b { font-size: 16px; font-weight: 600; }
+  .dl-row .file { display: block; font-family: var(--mono); font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+  .dl-row .size { flex: none; font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .dl-row .tag { flex: none; font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-soft); }
+  .hashes { margin-top: 26px; font-family: var(--mono); font-size: 12px; color: var(--muted); line-height: 1.9; word-break: break-all; }
+  .hashes b { color: var(--text); font-weight: 400; }
+  .sign-note { margin-top: 18px; font-size: 13px; color: var(--muted); }
+
+  /* faq */
+  details { border-top: 1px solid var(--hairline); }
+  details:last-child { border-bottom: 1px solid var(--hairline); }
+  summary { cursor: pointer; list-style: none; padding: 18px 0; font-size: 15.5px; font-weight: 600; display: flex; justify-content: space-between; gap: 20px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--muted); font-weight: 400; }
+  details[open] summary::after { content: "–"; }
+  details p { color: var(--muted); font-size: 14.5px; margin: 0 0 18px; max-width: 75ch; }
+
+  footer {
+    border-top: 1px solid var(--hairline);
+    padding: 56px 0 32px;
+    background-image:
+      radial-gradient(1.5px 1.5px at 8% 22%, rgba(255,255,255,.45), transparent 60%),
+      radial-gradient(1px 1px at 22% 68%, rgba(255,255,255,.3), transparent 60%),
+      radial-gradient(1.5px 1.5px at 38% 12%, rgba(255,255,255,.35), transparent 60%),
+      radial-gradient(1px 1px at 55% 80%, rgba(255,255,255,.4), transparent 60%),
+      radial-gradient(1.5px 1.5px at 70% 30%, rgba(255,255,255,.45), transparent 60%),
+      radial-gradient(1px 1px at 84% 60%, rgba(255,255,255,.3), transparent 60%),
+      radial-gradient(1.5px 1.5px at 94% 15%, rgba(255,255,255,.4), transparent 60%),
+      radial-gradient(1px 1px at 47% 45%, rgba(255,255,255,.25), transparent 60%);
+    background-repeat: no-repeat;
+  }
+  .foot-cols { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 40px; }
+  .foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .foot-col b { color: var(--text); font-size: 14px; }
+  .foot-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 13.5px;
+  }
+  .foot-link:hover { color: var(--text); }
+  .foot-link.off { opacity: 0.55; }
+  .foot-link svg { width: 15px; height: 15px; color: var(--accent-soft); flex: none; }
+  .foot-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 52px;
+    padding-top: 20px;
+    border-top: 1px solid var(--hairline);
+    font-size: 13px;
+  }
+  .foot-bottom .muted { font-size: 13px; }
+
+  /* snow */
+  .snow { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+  .snow-1 {
+    background-image:
+      radial-gradient(2px 2px at 25px 35px, rgba(255,255,255,.5), transparent 60%),
+      radial-gradient(1.5px 1.5px at 130px 190px, rgba(255,255,255,.3), transparent 60%),
+      radial-gradient(1.5px 1.5px at 240px 90px, rgba(255,255,255,.4), transparent 60%),
+      radial-gradient(2px 2px at 305px 420px, rgba(255,255,255,.25), transparent 60%),
+      radial-gradient(1.5px 1.5px at 70px 520px, rgba(255,255,255,.35), transparent 60%),
+      radial-gradient(1.5px 1.5px at 335px 275px, rgba(255,255,255,.3), transparent 60%);
+    background-size: 360px 640px;
+    animation: snow-a 16s linear infinite;
+  }
+  .snow-2 {
+    background-image:
+      radial-gradient(2.5px 2.5px at 45px 60px, rgba(255,255,255,.45), transparent 60%),
+      radial-gradient(2px 2px at 190px 210px, rgba(255,255,255,.3), transparent 60%),
+      radial-gradient(2.5px 2.5px at 320px 120px, rgba(255,255,255,.4), transparent 60%),
+      radial-gradient(2px 2px at 120px 430px, rgba(255,255,255,.25), transparent 60%),
+      radial-gradient(2.5px 2.5px at 260px 560px, rgba(255,255,255,.35), transparent 60%);
+    background-size: 420px 720px;
+    animation: snow-b 11s linear infinite;
+  }
+  .snow-3 {
+    background-image:
+      radial-gradient(3.5px 3.5px at 60px 80px, rgba(255,255,255,.4), transparent 60%),
+      radial-gradient(3px 3px at 260px 260px, rgba(255,255,255,.25), transparent 60%),
+      radial-gradient(3.5px 3.5px at 420px 160px, rgba(255,255,255,.35), transparent 60%),
+      radial-gradient(3px 3px at 180px 520px, rgba(255,255,255,.2), transparent 60%),
+      radial-gradient(3px 3px at 500px 640px, rgba(255,255,255,.3), transparent 60%);
+    background-size: 560px 880px;
+    animation: snow-c 8s linear infinite;
+  }
+  @keyframes snow-a { from { background-position: 0 0; } to { background-position: -360px 640px; } }
+  @keyframes snow-b { from { background-position: 0 0; } to { background-position: -420px 720px; } }
+  @keyframes snow-c { from { background-position: 0 0; } to { background-position: -560px 880px; } }
+  @media (max-width: 860px) {
+    .hero { padding-top: 56px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+    .hero h1 { font-size: 38px; }
+    .nav a.hide-sm { display: none; }
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stats > div:nth-child(3) { border-left: none; padding-left: 0; }
+    .steps { grid-template-columns: 1fr; gap: 28px; }
+    .features { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .dl-row { flex-wrap: wrap; }
+    .foot-cols { grid-template-columns: 1fr; gap: 28px; }
+    .foot-bottom { margin-top: 36px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+    .snow { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="snow snow-1" aria-hidden="true"></div>
+<div class="snow snow-2" aria-hidden="true"></div>
+<div class="snow snow-3" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap bar">
+    <a class="wordmark" href="#top" aria-label="DevAppP2P home">
+      <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#5B2EE5"/><text x="32" y="41" font-family="Segoe UI, sans-serif" font-size="21" font-weight="700" fill="white" text-anchor="middle">P2P</text></svg>
+      DevAppP2P
+    </a>
+    <nav class="nav">
+      <a href="#how" class="hide-sm">How it works</a>
+      <a href="#features" class="hide-sm">Features</a>
+      <a href="#pricing" class="hide-sm">Pricing</a>
+      <a href="#faq" class="hide-sm">FAQ</a>
+      <a class="btn btn-primary btn-small" href="#download">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div>
+          <p class="label">Peer-to-peer video · v0.2.7 · Windows</p>
+          <h1>Video that lives on its viewers.</h1>
+          <p class="sub">DevAppP2P is a peer-to-peer video app. Every published video is carried by the
+          people watching it — no central server, no account, no feed algorithm.
+          Files stay alive for 72 hours as long as someone keeps watching.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#download">Download for Windows</a>
+            <a class="btn" href="#how">How it works</a>
+          </div>
+          <p class="hero-note">Free 7-day trial — every feature, no card.</p>
+        </div>
+        <figure style="margin:0">
+          <svg class="diagram" viewBox="0 0 460 340" fill="none" aria-label="Diagram: one video distributed across several peers">
+            <!-- links -->
+            <g stroke="rgba(255,255,255,0.16)" stroke-width="1">
+              <line x1="230" y1="170" x2="80"  y2="70"/>
+              <line x1="230" y1="170" x2="380" y2="70"/>
+              <line x1="230" y1="170" x2="60"  y2="250"/>
+              <line x1="230" y1="170" x2="400" y2="250"/>
+              <line x1="230" y1="170" x2="230" y2="40"/>
+              <line x1="230" y1="170" x2="230" y2="300"/>
+            </g>
+            <!-- expired peer: dashed -->
+            <line x1="380" y1="70" x2="400" y2="250" stroke="rgba(255,255,255,0.10)" stroke-width="1" stroke-dasharray="3 4"/>
+            <!-- center: the video -->
+            <rect x="196" y="140" width="68" height="60" rx="10" fill="#5B2EE5"/>
+            <text x="230" y="176" font-family="Segoe UI, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">MP4</text>
+            <!-- peers -->
+            <g fill="#0b0b0d" stroke="rgba(255,255,255,0.35)" stroke-width="1">
+              <circle cx="80"  cy="70"  r="14"/>
+              <circle cx="380" cy="70"  r="14" stroke-dasharray="3 3"/>
+              <circle cx="230" cy="40"  r="14"/>
+              <circle cx="60"  cy="250" r="14"/>
+              <circle cx="400" cy="250" r="14"/>
+              <circle cx="230" cy="300" r="14"/>
+            </g>
+            <g fill="#9b9ba4" font-family="ui-monospace, Consolas, monospace" font-size="10.5">
+              <text x="80"  y="46" text-anchor="middle">peer</text>
+              <text x="380" y="46" text-anchor="middle">peer · 72 h out</text>
+              <text x="230" y="20" text-anchor="middle">peer</text>
+              <text x="60"  y="282" text-anchor="middle">peer</text>
+              <text x="400" y="282" text-anchor="middle">peer</text>
+              <text x="230" y="332" text-anchor="middle">peer</text>
+            </g>
+          </svg>
+          <figcaption>Each viewer carries a fragment. Nobody hosts everything — everyone keeps it alive.</figcaption>
+        </figure>
+      </div>
+      <div class="stats">
+        <div><b class="num">0</b><span>central servers</span></div>
+        <div><b class="num">72 h</b><span>sliding expiry window</span></div>
+        <div><b class="num">≈250 ms</b><span>window up on launch</span></div>
+        <div><b class="num">3 €</b><span>per month after the trial</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- how it works -->
+  <section class="section" id="how">
+    <div class="wrap">
+      <p class="label">How it works</p>
+      <h2>Three moves, no middleman.</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="idx">01</span>
+          <h3>Publish</h3>
+          <p>Drop an MP4 in the app. It is converted to H.264 when needed, seeded to the swarm,
+          and appears in the feed of every connected peer — on your network and across the internet.</p>
+        </div>
+        <div class="step">
+          <span class="idx">02</span>
+          <h3>Watch</h3>
+          <p>Click a video and it streams while it downloads. The built-in player repairs broken
+          playback by itself and handles multi-language subtitle tracks.</p>
+        </div>
+        <div class="step">
+          <span class="idx">03</span>
+          <h3>Keep it alive</h3>
+          <p>Every video expires after 72 hours. Watching renews it: each viewer holds fragments,
+          so wanted videos survive and ignored ones quietly disappear. Nothing is kept forever, by design.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- features -->
+  <section class="section" id="features">
+    <div class="wrap">
+      <p class="label">Features</p>
+      <h2>Small app, deliberate choices.</h2>
+      <div class="features">
+        <div class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <div><b>Sliding 72-hour window</b><span>Every video expires unless people keep watching it. Ephemeral by default.</span></div>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 4v16M16 4v16M3 9h5M16 9h5M3 15h5M16 15h5" stroke="currentColor" stroke-width="2"/></svg>
+          <div><b>Automatic H.264 conversion</b><span>Publish any MP4. If the codec is not playable everywhere, the app re-encodes it on the fly.</span></div>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6.5a4.5 4.5 0 0 0-6 6L3 18l3 3 5.5-5.5a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.5-3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <div><b>Two-tier playback repair</b><span>The player rebuilds broken streams, and can force a full conversion when a file resists.</span></div>
+        </div>
+        <div class="feature wip">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 14h4M14 14h3M7 10.5h2M11 10.5h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <div><b>Multi-language subtitles</b><span>Drop SRT files next to the video, one per language. The player switches tracks instantly.</span></div>
+          <span class="wip-tag">In dev</span>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h4l2.5-6 4 12L16 12h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><b>Peer health indicator</b><span>A live verdict on every video: enough seeders to watch now, or worth waiting for.</span></div>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>
+          <div><b>Light, dark, system</b><span>Themes and an interface in English or French. Pick once, forget about it.</span></div>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 14h18" stroke="currentColor" stroke-width="2"/><rect x="9" y="16.5" width="6" height="2" rx="1" fill="currentColor"/></svg>
+          <div><b>System tray</b><span>Close the window and the app keeps seeding in the background, out of your way.</span></div>
+        </div>
+        <div class="feature">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="14" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M11 11l8-8M16 3h5v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><b>No account</b><span>A local identity is generated at first launch. No email, no profile, ever.</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- privacy + tech -->
+  <section class="section" id="privacy">
+    <div class="wrap">
+      <p class="label">Privacy &amp; engineering</p>
+      <h2>No account. No tracking. No cloud.</h2>
+      <div class="two-col">
+        <div>
+          <p class="muted">DevAppP2P never asks for an email, a phone number or a profile. Your identity is a
+          random key generated on your machine at first launch. Videos are distributed BitTorrent-style,
+          which means files travel directly between viewers, not through us — there is no “us” to travel through.</p>
+          <p class="note"><b>One honest note.</b> Like any torrent, your IP address is visible to the peers you
+          exchange data with. That is how peer-to-peer works. We will not pretend otherwise.</p>
+        </div>
+        <div>
+          <p class="muted">The interface runs on Electron; the hot paths — video file inspection, download-range
+          computation, fragment scanning and peer health — live in a native Rust module. The window comes up
+          in about a quarter of a second on a mid-range laptop, and the app idles at a trickle.</p>
+          <p class="note"><b>Payments.</b> Billing goes through Stripe on a separate license server.
+          The app itself never contains a payment key — an installed copy cannot leak one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- pricing -->
+  <section class="section" id="pricing">
+    <div class="wrap">
+      <p class="label">Pricing</p>
+      <h2>Free to try. 3 € to keep.</h2>
+      <div class="plan">
+        <div class="price"><b>3 €</b><span>/ month after a 7-day free trial</span></div>
+        <ul>
+          <li>Trial: the full app, every feature, no card required</li>
+          <li>Subscription billed through Stripe, bound to your device key</li>
+          <li>Cancel whenever you want — the app tells you plainly what locks and what does not</li>
+          <li>The fee keeps development running: conversion, repair and discovery are not free to build</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- download -->
+  <section class="section" id="download">
+    <div class="wrap">
+      <p class="label">Download</p>
+      <h2>Get DevAppP2P</h2>
+      <p class="muted num">v0.2.7 · released 2026-12-20 · Windows 10/11, 64-bit</p>
+
+      <div class="dl-row">
+        <span class="tag">Installer · recommended</span>
+        <div class="meta">
+          <b>DevAppP2P Setup</b>
+          <span class="file">DevAppP2P.Setup.exe — installs the app, creates the shortcut, uninstalls cleanly</span>
+        </div>
+        <span class="size num">115 MB</span>
+        <a class="btn btn-primary" href="https://github.com/Shadow-brokerz/DevAppP2P-download/releases/download/v0.2.7/DevAppP2P.Setup.exe" download>Download</a>
+      </div>
+
+      <div class="dl-row">
+        <span class="tag">Portable</span>
+        <div class="meta">
+          <b>DevAppP2P Portable</b>
+          <span class="file">DevAppP2P.exe — one file, no install, runs from anywhere</span>
+        </div>
+        <span class="size num">105 MB</span>
+        <a class="btn" href="https://github.com/Shadow-brokerz/DevAppP2P-download/releases/download/v0.2.7/DevAppP2P.exe" download>Download</a>
+      </div>
+
+      <div class="hashes">
+        SHA-256 (installer): <b>6a8b5e0e5e6c8e772140bd3084b9568d49dc412492e52fab66efd70a2380fc53</b><br>
+        SHA-256 (portable): <b>84605d891b574c52c7f289cb2ac9e14d75d74108df07039f1c11a930ed441f2a</b>
+      </div>
+      <p class="sign-note">The executable is not code-signed yet, so Windows SmartScreen may warn on first run:
+      choose “More info”, then “Run anyway”. Code signing is on the roadmap.</p>
+    </div>
+  </section>
+
+  <!-- faq -->
+  <section class="section" id="faq">
+    <div class="wrap">
+      <p class="label">FAQ</p>
+      <h2>Straight answers.</h2>
+      <div style="margin-top: 32px">
+        <details>
+          <summary>Do I need an account?</summary>
+          <p>No. The app generates a local identity at first launch and stores it on your machine.
+          There is no signup, no email verification, no password to forget.</p>
+        </details>
+        <details>
+          <summary>What happens to a video after 72 hours?</summary>
+          <p>It disappears from every feed. If people were still watching it recently, its fragments keep
+          circulating between peers and re-publishing is instant; otherwise the video is simply gone —
+          that is the point of an ephemeral network.</p>
+        </details>
+        <details>
+          <summary>Who can see my IP address?</summary>
+          <p>The peers you exchange video data with, like on any torrent network. The app works without an
+          account, so there is no profile to link the address to — but the exchange itself is visible
+          to its participants.</p>
+        </details>
+        <details>
+          <summary>Why is Windows warning me about the installer?</summary>
+          <p>The executable is not code-signed yet — signing certificates cost money and are planned.
+          SmartScreen reacts to unknown publishers, not to detected threats. You can check the SHA-256
+          checksums published above against the file you downloaded.</p>
+        </details>
+        <details>
+          <summary>Does it work without internet?</summary>
+          <p>On a local network, yes: peers discover each other automatically and videos travel directly.
+          Across the internet, the swarm needs connectivity — that is the medium it travels over.</p>
+        </details>
+        <details>
+          <summary>How do I publish a video?</summary>
+          <p>Drag an MP4 into the app, pick a category, publish. For subtitles, put SRT files next to the
+          video with the language in the filename — the app picks them up as switchable tracks.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- terms -->
+  <section class="section" id="terms">
+    <div class="wrap">
+      <p class="label">Terms of use</p>
+      <h2>The short version.</h2>
+      <p class="muted" style="max-width: 78ch">DevAppP2P is an ephemeral video network. Videos exist only while peers
+      keep them, and expire after 72 hours. The network is a collective memory, not a vault: a video that disappeared
+      may still have been copied before it expired.</p>
+      <p class="muted" style="max-width: 78ch">You are responsible for what you publish. Only share videos you have the
+      right to share. Content that breaks the community guidelines is removed from the feed.</p>
+      <p class="muted" style="max-width: 78ch">The app is provided as is, with no warranty. Using the network —
+      publishing, watching, keeping fragments alive — happens directly between peers.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot-cols">
+      <div class="foot-col">
+        <a class="wordmark" href="#top">
+          <svg width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#5B2EE5"/><text x="32" y="41" font-family="Segoe UI, sans-serif" font-size="21" font-weight="700" fill="white" text-anchor="middle">P2P</text></svg>
+          DevAppP2P
+        </a>
+        <a class="foot-link" href="#how">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M12 11v5"/></svg>
+          About DevAppP2P
+        </a>
+        <a class="foot-link" href="#download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10M8 11l4 4 4-4M5 20h14"/></svg>
+          Download
+        </a>
+      </div>
+      <div class="foot-col">
+        <b>Community</b>
+        <a class="foot-link" href="https://discord.gg/fYESwEPAmG" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.5-2.5A8 8 0 1 1 21 12z"/></svg>
+          Discord
+        </a>
+        <a class="foot-link" href="#pricing">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h12M4 14h9M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12a7.9 7.9 0 0 0 7.8 8 7.7 7.7 0 0 0 5.2-2"/></svg>
+          Our fees
+        </a>
+      </div>
+      <div class="foot-col">
+        <b>Information</b>
+        <a class="foot-link" href="#privacy">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-3-7-9V6l7-2.5L19 6v6c0 6-7 9-7 9z"/></svg>
+          Privacy
+        </a>
+        <a class="foot-link" href="#terms">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+          Terms of use
+        </a>
+      </div>
+    </div>
+    <div class="wrap foot-bottom">
+      <span class="muted">Peer-to-peer video. No platform in the middle.</span>
+      <span class="muted num">Made by Brazo · v0.2.7 · © 2026</span>
+    </div>
+  </footer>
+
+</main>
+</body>
+</html>
