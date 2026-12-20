@@ -108,6 +108,17 @@
     border-radius: 4px;
     padding: 1px 6px;
   }
+  .btn.off { opacity: 0.55; pointer-events: none; }
+  .btn .wip-tag {
+    position: static;
+    display: inline-block;
+    margin-left: 8px;
+    font-style: normal;
+    font-size: 10px;
+    font-weight: 400;
+    color: inherit;
+    opacity: 0.8;
+  }
 
   .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 36px; }
   .note { border-left: 2px solid var(--accent); padding-left: 16px; color: var(--muted); font-size: 14.5px; }
@@ -452,7 +463,7 @@
           <span class="file">DevAppP2P.Setup.exe — installs the app, creates the shortcut, uninstalls cleanly</span>
         </div>
         <span class="size num">115 MB</span>
-        <a class="btn btn-primary" href="https://github.com/Shadow-brokerz/DevAppP2P-download/releases/download/v0.2.8/DevAppP2P.Setup.exe" download>Download</a>
+        <span class="btn btn-primary off" title="In dev">Download<i class="wip-tag">In dev</i></span>
       </div>
 
       <div class="dl-row">
@@ -462,7 +473,7 @@
           <span class="file">DevAppP2P.exe — one file, no install, runs from anywhere</span>
         </div>
         <span class="size num">105 MB</span>
-        <a class="btn" href="https://github.com/Shadow-brokerz/DevAppP2P-download/releases/download/v0.2.8/DevAppP2P.exe" download>Download</a>
+        <span class="btn off" title="In dev">Download<i class="wip-tag">In dev</i></span>
       </div>
 
       <div class="hashes">
