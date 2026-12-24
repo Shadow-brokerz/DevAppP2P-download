@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DevAppP2P — Watch</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231a1040'/%3E%3Ccircle cx='32' cy='32' r='16' fill='%235b2ee5'/%3E%3Ctext x='32' y='38' font-family='Segoe UI, sans-serif' font-weight='700' font-size='15' fill='white' text-anchor='middle'%3EP2P%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0b0b0d;
+    --surface: #131316;
+    --text: #f1f1f3;
+    --muted: #9b9ba4;
+    --accent: #5b2ee5;
+    --accent-soft: #9b86ff;
+    --hairline: rgba(255, 255, 255, 0.09);
+    --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--hairline);
+  }
+  header .badge {
+    width: 26px; height: 26px; border-radius: 7px;
+    background: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; color: #fff;
+  }
+  header b { font-size: 15px; }
+  header .tag { color: var(--muted); font-size: 12.5px; margin-left: 6px; }
+  header .lang {
+    margin-left: auto; color: var(--muted); font-size: 12px;
+    border: 1px solid var(--hairline); border-radius: 7px;
+    padding: 4px 9px; cursor: pointer; background: none; font-family: inherit;
+  }
+  header .lang:hover { color: var(--text); }
+  main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px 20px 60px; }
+  .panel { width: min(860px, 100%); }
+  video {
+    width: 100%; aspect-ratio: 16 / 9;
+    background: #000; border-radius: 12px;
+    border: 1px solid var(--hairline);
+    display: none;
+  }
+  .state {
+    width: 100%; aspect-ratio: 16 / 9;
+    background: var(--surface); border-radius: 12px;
+    border: 1px solid var(--hairline);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 14px; text-align: center; padding: 24px;
+  }
+  .state h2 { font-size: 17px; font-weight: 600; }
+  .state p { color: var(--muted); font-size: 13.5px; line-height: 1.55; max-width: 460px; }
+  .spinner {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 3px solid var(--hairline); border-top-color: var(--accent-soft);
+    animation: spin 0.9s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .bar {
+    width: min(420px, 80%); height: 4px; border-radius: 2px;
+    background: var(--hairline); overflow: hidden;
+  }
+  .bar > i { display: block; height: 100%; width: 0%; background: var(--accent-soft); transition: width 0.4s; }
+  .meta { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+  .meta h1 { font-size: 16px; font-weight: 600; }
+  .meta .sub { color: var(--muted); font-size: 12.5px; font-family: var(--mono); }
+  .qualities { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .qualities button {
+    font-family: inherit; font-size: 12.5px; padding: 5px 12px;
+    border-radius: 7px; border: 1px solid var(--hairline);
+    background: var(--surface); color: var(--muted); cursor: pointer;
+  }
+  .qualities button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+  footer {
+    padding: 16px 20px; border-top: 1px solid var(--hairline);
+    display: flex; gap: 18px; flex-wrap: wrap; align-items: center;
+    color: var(--muted); font-size: 12px;
+  }
+  footer a { color: var(--accent-soft); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  .note {
+    margin-top: 18px; padding: 12px 14px; border-radius: 10px;
+    background: var(--surface); border: 1px solid var(--hairline);
+    color: var(--muted); font-size: 12.5px; line-height: 1.5;
+  }
+  .err { color: #ff9b9b; }
+</style>
+</head>
+<body>
+<header>
+  <div class="badge">P2P</div>
+  <b>DevAppP2P</b>
+  <span class="tag" data-i18n="tagline">Vidéo pair-à-pair. Pas de plateforme au milieu.</span>
+  <button class="lang" id="langBtn" type="button">FR / EN</button>
+</header>
+
+<main>
+  <div class="panel">
+    <video id="player" controls playsinline></video>
+
+    <div class="state" id="stateBox">
+      <div class="spinner" id="spinner"></div>
+      <h2 id="stateTitle">Connexion au swarm…</h2>
+      <p id="stateText">Recherche des personnes qui ont cette vidéo.</p>
+      <div class="bar" id="bar" style="display:none"><i id="barFill"></i></div>
+    </div>
+
+    <div class="meta" style="display:none">
+      <h1 id="vTitle"></h1>
+      <span class="sub" id="vSub"></span>
+    </div>
+    <div class="qualities" id="qualities"></div>
+
+    <div class="note" id="keepNote" style="display:none">
+      <span data-i18n="keep1">Cette vidéo vient directement d'autres ordinateurs — aucun serveur ne la stocke.</span>
+      <span data-i18n="keep2">Laisse cette page ouverte : tu la gardes en vie pour les suivants.</span>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span data-i18n="madeBy">Conçu par Brazo</span>
+  <a href="https://shadow-brokerz.github.io/DevAppP2P-download/">DevAppP2P — <span data-i18n="dl">télécharger l'app</span></a>
+  <span style="margin-left:auto" data-i18n="how">Le lien que tu as ouvert contient tout : la vidéo vit sur les appareils, pas ici.</span>
+</footer>
+
+<script type="module">
+import WebTorrent from './webtorrent.min.js'
+
+const I18N = {
+  fr: {
+    tagline: 'Vidéo pair-à-pair. Pas de plateforme au milieu.',
+    connecting: 'Connexion au swarm…',
+    connectingSub: 'Recherche des personnes qui ont cette vidéo.',
+    nobody: 'Personne ne partage cette vidéo en ce moment',
+    nobodySub: 'La personne qui l’a publiée est peut-être hors ligne. Réessaie plus tard, ou demande-lui de relancer DevAppP2P.',
+    badLink: 'Lien incomplet',
+    badLinkSub: 'Il manque la vidéo dans le lien. Demande un nouveau lien de partage depuis DevAppP2P.',
+    playing: 'Lecture…',
+    down: 'Téléchargement',
+    peers: 'pairs',
+    keep1: 'Cette vidéo vient directement d’autres ordinateurs — aucun serveur ne la stocke.',
+    keep2: 'Laisse cette page ouverte : tu la gardes en vie pour les suivants.',
+    madeBy: 'Conçu par Brazo',
+    dl: 'télécharger l’app',
+    how: 'Le lien que tu as ouvert contient tout : la vidéo vit sur les appareils, pas ici.',
+    quality: 'Qualité'
+  },
+  en: {
+    tagline: 'Peer-to-peer video. No platform in the middle.',
+    connecting: 'Connecting to the swarm…',
+    connectingSub: 'Looking for people who have this video.',
+    nobody: 'Nobody is sharing this video right now',
+    nobodySub: 'The publisher may be offline. Try again later, or ask them to start DevAppP2P.',
+    badLink: 'Incomplete link',
+    badLinkSub: 'The video part is missing from the link. Ask for a fresh share link from DevAppP2P.',
+    playing: 'Playing…',
+    down: 'Downloading',
+    peers: 'peers',
+    keep1: 'This video comes straight from other computers — no server stores it.',
+    keep2: 'Keep this page open: you keep it alive for the next viewers.',
+    madeBy: 'Made by Brazo',
+    dl: 'download the app',
+    how: 'The link you opened carries everything: the video lives on devices, not here.',
+    quality: 'Quality'
+  }
+}
+
+let lang = (navigator.language || 'en').toLowerCase().startsWith('fr') ? 'fr' : 'en'
+const T = () => I18N[lang]
+
+function applyI18n() {
+  document.documentElement.lang = lang
+  for (const el of document.querySelectorAll('[data-i18n]')) {
+    const k = el.getAttribute('data-i18n')
+    if (I18N[lang][k]) el.textContent = I18N[lang][k]
+  }
+  document.documentElement.lang = lang
+}
+applyI18n()
+document.getElementById('langBtn').addEventListener('click', () => {
+  lang = lang === 'fr' ? 'en' : 'fr'
+  applyI18n()
+  render()
+})
+
+const $ = (id) => document.getElementById(id)
+const stateBox = $('stateBox'), stateTitle = $('stateTitle'), stateText = $('stateText')
+const spinner = $('spinner'), bar = $('bar'), barFill = $('barFill')
+const player = $('player'), vTitle = $('vTitle'), vSub = $('vSub')
+const qualities = $('qualities'), keepNote = $('keepNote')
+
+let magnet = ''
+const hash = location.hash || ''
+const m = /[#&]m=([^&]+)/.exec(hash) || /[#&]m=([^&]+)/.exec(location.search || '')
+if (m) {
+  try { magnet = decodeURIComponent(m[1]) } catch { magnet = m[1] }
+}
+
+function render() {
+  if (!magnet || !/^magnet:/i.test(magnet)) {
+    spinner.style.display = 'none'
+    stateTitle.textContent = T().badLink
+    stateText.textContent = T().badLinkSub
+    return
+  }
+}
+
+let client = null
+let torrent = null
+let selectedFile = null
+let lastPeers = 0
+
+function fmtBytes(n) {
+  if (!n) return '0 B'
+  const u = ['B', 'KB', 'MB', 'GB']
+  const i = Math.min(u.length - 1, Math.floor(Math.log(n) / Math.log(1024)))
+  return (n / Math.pow(1024, i)).toFixed(i ? 1 : 0) + ' ' + u[i]
+}
+
+async function playFile(file) {
+  selectedFile = file
+  for (const f of torrent.files) {
+    if (f === file) f.select(1) 
+    else f.deselect()
+  }
+  const chunks = []
+  let got = 0
+  stateBox.style.display = 'flex'
+  player.style.display = 'none'
+  bar.style.display = ''
+  stateTitle.textContent = T().connecting
+  stateText.textContent = T().connectingSub
+  for await (const chunk of file) {
+    chunks.push(chunk)
+    got += chunk.length
+    const pct = Math.min(100, (got / file.length) * 100)
+    barFill.style.width = pct + '%'
+    stateTitle.textContent = T().down + ' ' + pct.toFixed(0) + '%'
+    stateText.textContent = lastPeers + ' ' + T().peers + ' · ' + fmtBytes(got) + ' / ' + fmtBytes(file.length)
+  }
+  const blob = new Blob(chunks, { type: 'video/mp4' })
+  player.src = URL.createObjectURL(blob)
+  stateBox.style.display = 'none'
+  player.style.display = 'block'
+  keepNote.style.display = ''
+  vTitle.parentElement.style.display = 'flex'
+  vTitle.textContent = torrent.name.replace(/\.mp4$/i, '')
+  renderQualityChips()
+  player.play().catch(() => {})
+}
+
+function renderQualityChips() {
+  qualities.innerHTML = ''
+  const files = (torrent ? torrent.files : []).slice()
+  if (files.length < 2) return
+  const q = (f) => { const m = /(\d{3,4})/.exec(f.name); return m ? +m[1] : 0 }
+  files.sort((a, b) => q(b) - q(a))
+  for (const f of files) {
+    const b = document.createElement('button')
+    const qq = q(f)
+    b.textContent = qq ? qq + 'p' : f.name
+    if (f === selectedFile) b.classList.add('on')
+    b.addEventListener('click', () => { if (f !== selectedFile) playFile(f) })
+    qualities.appendChild(b)
+  }
+}
+
+render()
+
+if (magnet && /^magnet:/i.test(magnet)) {
+  client = new WebTorrent({ tracker: { announce: ['wss://tracker.openwebtorrent.com'] } })
+  client.add(magnet, async (t) => {
+    torrent = t
+    const picker = t.files.length > 1
+      ? t.files.slice().sort((a, b) => (/\d{3,4}/.exec(b.name)?.[0] || 0) - (/\d{3,4}/.exec(a.name)?.[0] || 0))[0]
+      : t.files[0]
+    vSub.textContent = fmtBytes(t.length)
+    playFile(picker)
+  })
+  client.on('error', (e) => {
+    spinner.style.display = 'none'
+    stateTitle.textContent = T().badLink
+    stateText.textContent = e.message || String(e)
+  })
+  const nobodyTimer = setInterval(() => {
+    if (!torrent) return
+    lastPeers = torrent.numPeers
+    if (torrent.numPeers > 0) { clearInterval(nobodyTimer); return }
+    if (torrent.progress === 0 && !selectedFile) return
+  }, 2000)
+  setTimeout(() => {
+    if (!torrent || (torrent.numPeers === 0 && torrent.progress === 0)) {
+      spinner.style.display = 'none'
+      bar.style.display = 'none'
+      stateTitle.textContent = T().nobody
+      stateTitle.classList.add('err')
+      stateText.textContent = T().nobodySub
+    }
+  }, 45000)
+}
+</script>
+</body>
+</html>
