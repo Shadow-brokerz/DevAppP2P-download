@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DevAppP2P — peer-to-peer video, no servers</title>
-<meta name="description" content="DevAppP2P is free peer-to-peer video. Publish a video and it reaches every connected user — no account, no central server, no box configuration.">
+<meta name="description" content="DevAppP2P is peer-to-peer video. Publish a video and it reaches every connected user — no account, no central server, no box configuration.">
 <meta property="og:title" content="DevAppP2P — peer-to-peer video, no servers">
-<meta property="og:description" content="Publish a video and it reaches every connected user — no account, no central server, no box configuration. Free.">
+<meta property="og:description" content="Publish a video and it reaches every connected user — no account, no central server, no box configuration.">
 <meta property="og:image" content="https://shadow-brokerz.github.io/DevAppP2P-download/og-image.png">
 <meta property="og:url" content="https://shadow-brokerz.github.io/DevAppP2P-download/">
 <meta property="og:type" content="website">
@@ -56,7 +56,6 @@
   }
   :focus-visible { outline: 2px solid var(--go); outline-offset: 2px; }
 
-  /* ── top bar + dropdown menus ─────────────────────────────── */
   header { position: sticky; top: 0; z-index: 40; background: var(--bg); border-bottom: 1px solid var(--line); }
   .bar { display: flex; align-items: center; gap: 20px; height: 60px; }
   .wordmark { display: flex; align-items: center; gap: 10px; font-weight: 600; text-decoration: none; font-size: 15.5px; }
@@ -71,18 +70,18 @@
   .menu > button:hover { color: var(--text); }
   .menu > button svg { width: 10px; height: 10px; flex: none; }
   .menu-panel {
-    position: absolute; top: calc(100% + 4px); left: 0; z-index: 30;
+    position: absolute; top: calc(100% + 8px); left: 0; z-index: 30;
     min-width: 236px; background: var(--panel); border: 1px solid var(--line);
-    padding: 6px 0;
-    opacity: 0; visibility: hidden; transform: translateY(8px);
+    border-radius: 12px; padding: 6px;
+    opacity: 0; visibility: hidden; transform: translateY(8px) scale(0.98);
     transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0s linear 0.3s;
   }
   .menu:hover .menu-panel, .menu:focus-within .menu-panel {
-    opacity: 1; visibility: visible; transform: translateY(0);
+    opacity: 1; visibility: visible; transform: translateY(0) scale(1);
     transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   }
-  .menu-panel a { display: block; padding: 9px 14px; color: var(--muted); text-decoration: none; font-size: 13.5px; transition: color 0.2s ease, background 0.2s ease, padding-left 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
-  .menu-panel a:hover { background: var(--hover); color: var(--text); padding-left: 20px; }
+  .menu-panel a { display: block; padding: 9px 12px; color: var(--muted); text-decoration: none; font-size: 13.5px; border-radius: 8px; transition: color 0.2s ease, background 0.2s ease, padding-left 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+  .menu-panel a:hover { background: var(--hover); color: var(--text); padding-left: 18px; }
   .lang-btn {
     flex: none; font-family: var(--mono); font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em;
     color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 6px;
@@ -93,7 +92,6 @@
   .btn-solid:hover { background: #fff; border-color: transparent; }
   .btn-small { padding: 8px 14px; font-size: 13px; }
 
-  /* ── hero, speedtest-style centered gauge CTA ────────────── */
   .hero { padding: 96px 0 0; text-align: center; }
   .hero h1 { font-size: clamp(40px, 6.5vw, 62px); font-weight: 700; letter-spacing: -0.03em; }
   .hero .sub { font-size: 17.5px; color: var(--muted); max-width: 62ch; margin: 18px auto 0; }
@@ -124,7 +122,6 @@
   .hero-alt { font-size: 13.5px; color: var(--dim); margin-top: 18px; }
   .hero-alt a { color: var(--muted); }
 
-  /* ── motion: fadeUp reveals, staggered like a real client ── */
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(28px); }
     to   { opacity: 1; transform: translateY(0); }
@@ -147,14 +144,12 @@
     .reveal, .reveal.in, .btn-solid::after { animation: none; opacity: 1; transform: none; }
   }
 
-  /* ── stat strip ───────────────────────────────────────────── */
   .stats { display: flex; flex-wrap: wrap; justify-content: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 72px; }
   .stats > div { padding: 22px 34px; text-align: center; }
   .stats > div + div { border-left: 1px solid var(--line); }
   .stats b { display: block; font-family: var(--mono); font-size: 24px; font-weight: 600; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
   .stats span { font-size: 12px; color: var(--dim); letter-spacing: 0.02em; }
 
-  /* ── sections ─────────────────────────────────────────────── */
   section { border-top: 1px solid var(--line); }
   .hero-below { border-top: none; }
   .section { padding: 78px 0; }
@@ -182,7 +177,6 @@
   .note { border-left: 2px solid var(--go); padding-left: 16px; color: var(--muted); font-size: 14.5px; }
   .note b { color: var(--text); }
 
-  /* ── download ─────────────────────────────────────────────── */
   .dl-row {
     display: flex; align-items: center; gap: 18px;
     border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; margin-top: 14px;
@@ -207,16 +201,24 @@
   .hashes b { color: var(--muted); font-weight: 400; }
   .sign-note { margin-top: 16px; font-size: 13px; color: var(--dim); }
 
-  /* ── faq ──────────────────────────────────────────────────── */
   details { border-top: 1px solid var(--line); }
   details:last-child { border-bottom: 1px solid var(--line); }
   summary { cursor: pointer; list-style: none; padding: 17px 0; font-size: 15.5px; font-weight: 600; display: flex; justify-content: space-between; gap: 20px; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--dim); font-weight: 400; }
-  details[open] summary::after { content: "–"; }
-  details p { color: var(--muted); font-size: 14.5px; margin: 0 0 18px; max-width: 78ch; }
+  summary::after {
+    content: ""; flex: none; width: 14px; height: 14px; margin-top: 5px;
+    color: var(--dim);
+    background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+    background-position: center, center;
+    background-repeat: no-repeat, no-repeat;
+    background-size: 14px 1.5px, 1.5px 14px;
+    transition: background-size 0.4s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s ease, transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  summary:hover::after { color: var(--muted); }
+  details[open] summary::after { background-size: 14px 1.5px, 1.5px 0px; transform: rotate(180deg); }
+  details p { color: var(--muted); font-size: 14.5px; margin: 0 0 18px; max-width: 78ch; overflow: hidden; }
+  #faq details p { transition: height 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease; }
 
-  /* ── footer ───────────────────────────────────────────────── */
   footer { border-top: 1px solid var(--line); padding: 56px 0 32px; }
   .foot-cols { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; }
   .foot-col { display: flex; flex-direction: column; align-items: flex-start; gap: 11px; }
@@ -285,20 +287,19 @@
     <div class="wrap">
       <p class="label" data-i18n="hero.label">Peer-to-peer video · v0.8.0 · Windows</p>
       <h1 data-i18n="hero.h1">Video carried by its viewers.</h1>
-      <p class="sub" data-i18n="hero.sub">DevAppP2P is free peer-to-peer video. Publish a video and it appears in the feed of every
+      <p class="sub" data-i18n="hero.sub">DevAppP2P is peer-to-peer video. Publish a video and it appears in the feed of every
       connected user — across the internet, through closed boxes, with nothing to configure.</p>
       <div class="hero-actions">
         <a class="btn btn-solid btn-big" href="https://github.com/Shadow-brokerz/DevAppP2P-download/releases/download/v0.8.0/DevAppP2P.Setup.exe" download data-i18n="hero.cta">Download for Windows</a>
         <a class="btn btn-big" href="#download" data-i18n="hero.cta2">All download options</a>
       </div>
-      <p class="hero-alt mono" data-i18n="hero.ctaSub">v0.8.0 · 105 MB · free</p>
+      <p class="hero-alt mono" data-i18n="hero.ctaSub">v0.8.0 · 105 MB</p>
     </div>
     <div class="wrap">
       <div class="stats">
         <div><b>0</b><span data-i18n="stat.s1">central servers</span></div>
         <div><b>72 h</b><span data-i18n="stat.s2">sliding expiry window</span></div>
         <div><b>≈250 ms</b><span data-i18n="stat.s3">window up on launch</span></div>
-        <div><b>0 €</b><span data-i18n="stat.s4">free, no account</span></div>
         <div><b>100 %</b><span data-i18n="stat.s5b">peer-to-peer</span></div>
         <div><b data-i18n="stat.v6">No pollution</b><span data-i18n="stat.s6">no server farms behind your views</span></div>
       </div>
@@ -399,8 +400,6 @@
           <p class="muted" data-i18n="priv.p2">The interface runs on Electron; the hot paths — video file inspection, download-range
           computation, fragment scanning and peer health — live in a native Rust module. The window comes up
           in about a quarter of a second on a mid-range laptop, and the app idles at a trickle.</p>
-          <p class="note" data-i18n="priv.n2"><b>Free, so nothing to bill.</b> The app is free: no subscription, no card, no payment
-          data anywhere. There is nothing to leak because nothing is collected.</p>
         </div>
       </div>
     </div>
@@ -410,7 +409,7 @@
     <div class="wrap">
       <p class="label reveal" data-reveal-group="dl" data-i18n="dl.label">Download</p>
       <h2 class="reveal" data-reveal-group="dl" data-i18n="dl.h2">Get DevAppP2P</h2>
-      <p class="muted mono" data-i18n="dl.sub">v0.8.0 · released 2026-12-25 · Windows 10/11, 64-bit · free</p>
+      <p class="muted mono" data-i18n="dl.sub">v0.8.0 · released 2026-12-25 · Windows 10/11, 64-bit</p>
 
       <a class="dl-row reveal pop" data-reveal-child href="https://github.com/Shadow-brokerz/DevAppP2P-download/releases/download/v0.8.0/DevAppP2P.Setup.exe" download>
         <span class="tag" data-i18n="dl.tag1">Installer · recommended</span>
@@ -542,13 +541,11 @@
 <script>
 (function () {
   "use strict";
-  // Scroll reveals, Prestige-style: fadeUp with expo easing, staggered per section.
   var items = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
   function show(el) { el.classList.add("in"); }
   function stagger(nodes) {
     nodes.forEach(function (n, i) { n.style.setProperty("--d", (i * 0.08).toFixed(2) + "s"); });
   }
-  // group children that share a section, staggered by index
   items.forEach(function (el) { if (el.hasAttribute("data-reveal-child")) el.style.setProperty("--d", "0s"); });
   var groups = {};
   items.forEach(function (el) {
@@ -556,7 +553,6 @@
     if (g) { (groups[g] = groups[g] || []).push(el); }
   });
   Object.keys(groups).forEach(function (g) { stagger(groups[g]); });
-  // stagger children within their own section container
   ["steps", "features"].forEach(function (cls) {
     var box = document.querySelector("." + cls);
     if (box) stagger(Array.prototype.slice.call(box.querySelectorAll(".reveal")));
@@ -576,6 +572,45 @@
     });
   }, { rootMargin: "0px 0px -8% 0px", threshold: 0.05 });
   items.forEach(function (el) { io.observe(el); });
+
+  // FAQ accordions: animate open/close instead of the native snap.
+  var calm = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (calm) {
+    document.querySelectorAll("#faq details").forEach(function (d) {
+      var sum = d.querySelector("summary");
+      var body = d.querySelector("p");
+      if (!sum || !body) return;
+      var timer = null;
+      sum.addEventListener("click", function (e) {
+        e.preventDefault();
+        if (timer) { clearTimeout(timer); timer = null; }
+        if (d.open) {
+          body.style.height = body.offsetHeight + "px";
+          void body.offsetHeight;
+          body.style.height = "0px";
+          body.style.opacity = "0";
+          timer = setTimeout(function () {
+            d.open = false;
+            body.style.height = "";
+            body.style.opacity = "";
+            timer = null;
+          }, 460);
+        } else {
+          d.open = true;
+          body.style.height = "0px";
+          body.style.opacity = "0";
+          void body.offsetHeight;
+          body.style.height = body.scrollHeight + "px";
+          body.style.opacity = "1";
+          timer = setTimeout(function () {
+            body.style.height = "";
+            body.style.opacity = "";
+            timer = null;
+          }, 460);
+        }
+      });
+    });
+  }
 })();
 </script>
 <noscript><style>.reveal { opacity: 1; }</style></noscript>
@@ -585,7 +620,7 @@
   var I18N = {
     en: {
       "meta.title": "DevAppP2P — peer-to-peer video, no servers",
-      "meta.desc": "DevAppP2P is free peer-to-peer video. Publish a video and it reaches every connected user — no account, no central server, no box configuration.",
+      "meta.desc": "DevAppP2P is peer-to-peer video. Publish a video and it reaches every connected user — no account, no central server, no box configuration.",
       "nav.discover": "Discover",
       "nav.resources": "Resources",
       "nav.how": "How it works",
@@ -597,14 +632,13 @@
       "foot.discord": "Discord",
       "hero.label": "Peer-to-peer video · v0.8.0 · Windows",
       "hero.h1": "Video carried by its viewers.",
-      "hero.sub": "DevAppP2P is free peer-to-peer video. Publish a video and it appears in the feed of every connected user — across the internet, through closed boxes, with nothing to configure.",
+      "hero.sub": "DevAppP2P is peer-to-peer video. Publish a video and it appears in the feed of every connected user — across the internet, through closed boxes, with nothing to configure.",
       "hero.cta": "Download for Windows",
-      "hero.ctaSub": "v0.8.0 · 105 MB · free",
+      "hero.ctaSub": "v0.8.0 · 105 MB",
       "hero.cta2": "All download options",
       "stat.s1": "central servers",
       "stat.s2": "sliding expiry window",
       "stat.s3": "window up on launch",
-      "stat.s4": "free, no account",
       "stat.s5b": "peer-to-peer",
       "stat.v6": "No pollution",
       "stat.s6": "no server farms behind your views",
@@ -647,10 +681,9 @@
       "priv.p1": "DevAppP2P never asks for an email, a phone number or a profile. Your identity is a random key generated on your machine at first launch. Videos are distributed BitTorrent-style, which means files travel directly between viewers, not through us — there is no “us” to travel through.",
       "priv.n1": "<b>One honest note.</b> Like any torrent, your IP address is visible to the peers you exchange data with. That is how peer-to-peer works. We will not pretend otherwise.",
       "priv.p2": "The interface runs on Electron; the hot paths — video file inspection, download-range computation, fragment scanning and peer health — live in a native Rust module. The window comes up in about a quarter of a second on a mid-range laptop, and the app idles at a trickle.",
-      "priv.n2": "<b>Free, so nothing to bill.</b> The app is free: no subscription, no card, no payment data anywhere. There is nothing to leak because nothing is collected.",
       "dl.label": "Download",
       "dl.h2": "Get DevAppP2P",
-      "dl.sub": "v0.8.0 · released 2026-12-25 · Windows 10/11, 64-bit · free",
+      "dl.sub": "v0.8.0 · released 2026-12-25 · Windows 10/11, 64-bit",
       "dl.tag1": "Installer · recommended",
       "dl.b1": "DevAppP2P Setup",
       "dl.file1": "installs the app, creates the shortcut, uninstalls cleanly",
@@ -694,7 +727,7 @@
     },
     fr: {
       "meta.title": "DevAppP2P — la vidéo pair-à-pair, sans serveurs",
-      "meta.desc": "DevAppP2P est une application vidéo pair-à-pair gratuite. Publie une vidéo, elle apparaît chez tous les utilisateurs connectés — sans compte, sans serveur central, sans toucher à la box.",
+      "meta.desc": "DevAppP2P est une application vidéo pair-à-pair. Publie une vidéo, elle apparaît chez tous les utilisateurs connectés — sans compte, sans serveur central, sans toucher à la box.",
       "nav.discover": "Découvrir",
       "nav.resources": "Ressources",
       "nav.how": "Fonctionnement",
@@ -706,14 +739,13 @@
       "foot.discord": "Discord",
       "hero.label": "Vidéo pair-à-pair · v0.8.0 · Windows",
       "hero.h1": "La vidéo portée par ses spectateurs.",
-      "hero.sub": "DevAppP2P est une application vidéo pair-à-pair gratuite. Publie une vidéo, elle apparaît dans le fil de tous les utilisateurs connectés — à travers Internet, même derrière une box fermée, sans rien configurer.",
+      "hero.sub": "DevAppP2P est une application vidéo pair-à-pair. Publie une vidéo, elle apparaît dans le fil de tous les utilisateurs connectés — à travers Internet, même derrière une box fermée, sans rien configurer.",
       "hero.cta": "Télécharger pour Windows",
-      "hero.ctaSub": "v0.8.0 · 105 Mo · gratuit",
+      "hero.ctaSub": "v0.8.0 · 105 Mo",
       "hero.cta2": "Toutes les options",
       "stat.s1": "serveur central",
       "stat.s2": "fenêtre d'expiration glissante",
       "stat.s3": "fenêtre affichée au lancement",
-      "stat.s4": "gratuit, sans compte",
       "stat.s5b": "pair-à-pair",
       "stat.v6": "Zéro pollution",
       "stat.s6": "aucune ferme de serveurs derrière tes vues",
@@ -756,10 +788,9 @@
       "priv.p1": "DevAppP2P ne demande jamais d'e-mail, de numéro de téléphone ou de profil. Ton identité est une clé aléatoire générée sur ta machine au premier lancement. Les vidéos sont distribuées à la manière de BitTorrent : les fichiers voyagent directement entre les spectateurs, pas à travers nous — il n'y a d'ailleurs pas de « nous » à travers qui passer.",
       "priv.n1": "<b>Une note honnête.</b> Comme sur tout torrent, ton adresse IP est visible des pairs avec qui tu échanges des données. C'est ainsi que fonctionne le pair-à-pair. Nous ne prétendrons pas le contraire.",
       "priv.p2": "L'interface repose sur Electron ; les chemins critiques — inspection des fichiers vidéo, calcul des plages de téléchargement, analyse des fragments, santé des pairs — vivent dans un module natif en Rust. La fenêtre s'ouvre en un quart de seconde sur un portable de gamme moyenne, et l'application consomme un filet d'air au repos.",
-      "priv.n2": "<b>Gratuit, donc rien à facturer.</b> L'application est gratuite : pas d'abonnement, pas de carte, aucune donnée de paiement nulle part. Il n'y a rien à faire fuiter parce que rien n'est collecté.",
       "dl.label": "Téléchargement",
       "dl.h2": "Obtenir DevAppP2P",
-      "dl.sub": "v0.8.0 · publié le 2026-12-25 · Windows 10/11, 64 bits · gratuit",
+      "dl.sub": "v0.8.0 · publié le 2026-12-25 · Windows 10/11, 64 bits",
       "dl.tag1": "Installateur · recommandé",
       "dl.b1": "DevAppP2P Setup",
       "dl.file1": "installe l'application, crée le raccourci, se désinstalle proprement",
