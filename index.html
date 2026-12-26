@@ -238,6 +238,12 @@
   main, footer { position: relative; z-index: 1; }
   body.noel, body.noel main { cursor: crosshair; }
   body.noel a, body.noel button, body.noel summary { cursor: pointer; }
+  #snowdrift {
+    position: fixed; left: 0; right: 0; bottom: 0; height: 100px;
+    z-index: 2; pointer-events: none; display: block;
+  }
+  #snowdrift svg { width: 100%; height: 100%; display: block; }
+  body.noel footer { padding-bottom: 112px; }
   #noel-btn {
     flex: none; display: inline-flex; align-items: center; justify-content: center;
     min-height: 34px; padding: 0 10px; margin-left: 4px;
@@ -265,6 +271,12 @@
 </head>
 <body>
 <canvas id="snowfall" aria-hidden="true"></canvas>
+<div id="snowdrift" aria-hidden="true">
+  <svg viewBox="0 0 1440 100" preserveAspectRatio="none">
+    <path d="M0,100 L0,64 C140,40 260,78 420,60 C580,42 720,74 900,56 C1060,40 1220,72 1360,58 L1440,64 L1440,100 Z" fill="#c9d5e2" opacity="0.6"></path>
+    <path d="M0,100 L0,78 C160,60 320,88 500,76 C680,64 840,44 1020,60 C1180,74 1320,58 1440,70 L1440,100 Z" fill="#eef3f8"></path>
+  </svg>
+</div>
 
 <header>
   <div class="wrap bar">
@@ -865,7 +877,8 @@
   "use strict";
   var btn = document.getElementById("noel-btn");
   var canvas = document.getElementById("snowfall");
-  if (!btn || !canvas) return;
+  var drift = document.getElementById("snowdrift");
+  if (!btn || !canvas || !drift) return;
   var ctx = canvas.getContext("2d");
   var W = 0, H = 0, flakes = [], raf = 0, running = false;
   var mouse = { x: -9999, y: -9999 };
@@ -887,6 +900,7 @@
       vy: 0.25 + Math.random() * 0.75,
       drift: (Math.random() - 0.5) * 0.3,
       phase: Math.random() * Math.PI * 2,
+      land: H - 6 - Math.random() * 46,
       melt: 0
     };
   }
@@ -920,7 +934,7 @@
       } else {
         f.x += f.drift + Math.sin(f.phase) * 0.18;
         f.y += f.vy;
-        if (f.y > H + 8) flakes[i] = spawn(true);
+        if (f.y > Math.min(f.land, H - 4)) flakes[i] = spawn(true);
         if (f.x < -8) f.x = W + 8; else if (f.x > W + 8) f.x = -8;
         var dx = f.x - mouse.x, dy = f.y - mouse.y;
         var reach = f.r + 1.5;
@@ -950,6 +964,7 @@
 
   function set(on) {
     canvas.style.display = on ? "block" : "none";
+    drift.style.display = on ? "block" : "none";
     document.body.classList.toggle("noel", on);
     btn.setAttribute("aria-pressed", on ? "true" : "false");
     btn.title = on ? "Désactiver le thème Noël" : "Activer le thème Noël";
