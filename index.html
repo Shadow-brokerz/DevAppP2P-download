@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DevAppP2P — peer-to-peer video, no servers</title>
-<meta name="description" content="DevAppP2P is peer-to-peer video. Publish a video and it reaches every connected user — no account, no central server, no box configuration.">
+<meta name="description" content="Share videos directly with other DevAppP2P users. No account or central video server is needed.">
 <meta property="og:title" content="DevAppP2P — peer-to-peer video, no servers">
-<meta property="og:description" content="Publish a video and it reaches every connected user — no account, no central server, no box configuration.">
+<meta property="og:description" content="Share videos directly with other DevAppP2P users. No account or central video server is needed.">
 <meta property="og:image" content="https://shadow-brokerz.github.io/DevAppP2P-download/og-image.png">
 <meta property="og:url" content="https://shadow-brokerz.github.io/DevAppP2P-download/">
 <meta property="og:type" content="website">
@@ -230,6 +230,25 @@
     margin-top: 52px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 13px; color: var(--dim);
   }
 
+  /* ── noël: neige en fond, crosshair, bouton on/off ── */
+  #snowfall {
+    position: fixed; inset: 0; width: 100%; height: 100%;
+    z-index: 0; opacity: 0.22; pointer-events: none; display: block;
+  }
+  main, footer { position: relative; z-index: 1; }
+  body.noel, body.noel main { cursor: crosshair; }
+  body.noel a, body.noel button, body.noel summary { cursor: pointer; }
+  #noel-btn {
+    flex: none; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 34px; padding: 0 10px; margin-left: 4px;
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid var(--line); border-radius: 8px;
+    font-size: 15px; line-height: 1; cursor: pointer;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+  }
+  #noel-btn:hover { border-color: rgba(141, 198, 63, 0.42); }
+  #noel-btn[aria-pressed="false"] { opacity: 0.35; }
+
   @media (max-width: 860px) {
     .hero { padding-top: 64px; }
     .nav .menu { display: none; }
@@ -245,6 +264,7 @@
 </style>
 </head>
 <body>
+<canvas id="snowfall" aria-hidden="true"></canvas>
 
 <header>
   <div class="wrap bar">
@@ -275,6 +295,7 @@
           <a href="https://discord.gg/TRyUccgYC9" target="_blank" rel="noopener" data-i18n="foot.discord">Discord</a>
         </div>
       </div>
+      <button id="noel-btn" type="button" aria-pressed="true" title="Désactiver le thème Noël">🎄</button>
       <button id="langBtn" class="lang-btn" type="button">FR</button>
       <a class="btn btn-solid btn-small" href="#download" data-i18n="nav.download">Download</a>
     </nav>
@@ -286,9 +307,8 @@
   <section class="hero hero-below">
     <div class="wrap">
       <p class="label" data-i18n="hero.label">Peer-to-peer video · v0.8.0 · Windows</p>
-      <h1 data-i18n="hero.h1">Video carried by its viewers.</h1>
-      <p class="sub" data-i18n="hero.sub">DevAppP2P is peer-to-peer video. Publish a video and it appears in the feed of every
-      connected user — across the internet, through closed boxes, with nothing to configure.</p>
+      <h1 data-i18n="hero.h1">Videos shared by the people watching them.</h1>
+      <p class="sub" data-i18n="hero.sub">DevAppP2P lets people share videos directly with each other. Publish a video and it shows up in the feed of connected users, even when they're on different networks. There's no central video server to manage.</p>
       <div class="hero-actions">
         <a class="btn btn-solid btn-big" href="https://github.com/Shadow-brokerz/DevAppP2P-download/releases/download/v0.8.0/DevAppP2P.Setup.exe" download data-i18n="hero.cta">Download for Windows</a>
         <a class="btn btn-big" href="#download" data-i18n="hero.cta2">All download options</a>
@@ -310,34 +330,29 @@
     <div class="wrap">
       <p class="label reveal" data-reveal-group="install" data-i18n="install.label">Install and use</p>
       <h2 data-i18n="install.h">Install. Publish. That's it.</h2>
-      <p data-i18n="install.p">No account. No box configuration. No ports to open. You publish a video and it reaches
-      the others on its own — their videos land in your feed the same way. The app does everything by itself.</p>
+      <p data-i18n="install.p">There's no account to create and no router settings to change. Add a video to the app and it starts sharing it with connected users. Their videos show up in your feed too.</p>
     </div>
   </section>
 
   <section class="section" id="how">
     <div class="wrap">
       <p class="label reveal" data-reveal-group="how" data-i18n="how.label">How it works</p>
-      <h2 class="reveal" data-reveal-group="how" data-i18n="how.h2">Three moves, no middleman.</h2>
+      <h2 class="reveal" data-reveal-group="how" data-i18n="how.h2">How sharing works</h2>
       <div class="steps">
         <div class="step reveal pop" data-reveal-child>
           <span class="idx">01</span>
           <h3 data-i18n="step1.h">Publish</h3>
-          <p data-i18n="step1.p">Drop an MP4 in the app. It is converted to H.264 when needed, seeded to the swarm,
-          and appears in the feed of every connected peer — on your network and across the internet.</p>
+          <p data-i18n="step1.p">Add an MP4 to the app. If its format needs converting, the app can turn it into H.264 before sharing it with connected users on your local network or over the internet.</p>
         </div>
         <div class="step reveal pop" data-reveal-child>
           <span class="idx">02</span>
           <h3 data-i18n="step2.h">Watch</h3>
-          <p data-i18n="step2.p">Click a video and it streams while it downloads. Pick the quality like on YouTube —
-          the publisher's app prepares every step up to 8K. The built-in player repairs broken
-          playback by itself and handles multi-language subtitle tracks.</p>
+          <p data-i18n="step2.p">Choose a video to start watching while the rest of it downloads. Available quality levels depend on the versions prepared by the person who published it (up to 8K). The player also supports subtitle tracks in different languages and has tools to recover from playback issues.</p>
         </div>
         <div class="step reveal pop" data-reveal-child>
           <span class="idx">03</span>
           <h3 data-i18n="step3.h">Keep it alive</h3>
-          <p data-i18n="step3.p">Every video expires after 72 hours. Watching renews it: each viewer holds fragments,
-          so wanted videos survive and ignored ones quietly disappear. Nothing is kept forever, by design.</p>
+          <p data-i18n="step3.p">Videos have a 72-hour expiry period. When someone watches a video, the fragments they keep can help it stay available. Videos that nobody is watching eventually disappear from the network.</p>
         </div>
       </div>
     </div>
@@ -346,38 +361,38 @@
   <section class="section" id="features">
     <div class="wrap">
       <p class="label reveal" data-reveal-group="feat" data-i18n="feat.label">Features</p>
-      <h2 class="reveal" data-reveal-group="feat" data-i18n="feat.h2">A small app that does the job.</h2>
+      <h2 class="reveal" data-reveal-group="feat" data-i18n="feat.h2">What you can do with it</h2>
       <div class="features">
         <div class="feature reveal pop" data-reveal-child>
-          <div><b data-i18n="f0b">Share links, zero setup</b><span data-i18n="f0s">Copy a link, send it anywhere. It plays in a plain browser — no install, no port forwarding.</span></div>
+          <div><b data-i18n="f0b">Share links, zero setup</b><span data-i18n="f0s">Copy a video link and share it. The recipient can open it in a browser without installing the desktop app.</span></div>
         </div>
         <div class="feature reveal pop" data-reveal-child>
-          <div><b data-i18n="f1b">Works behind any box</b><span data-i18n="f1s">The feed and the share links travel through WebRTC connections between apps. Nothing to open, nothing to forward.</span></div>
+          <div><b data-i18n="f1b">Works behind any box</b><span data-i18n="f1s">The apps use WebRTC to connect when possible. In most cases, you can get started without changing your router settings.</span></div>
         </div>
         <div class="feature reveal pop" data-reveal-child>
-          <div><b data-i18n="f2b">Automatic H.264 conversion</b><span data-i18n="f2s">Publish any MP4. If the codec is not playable everywhere, the app re-encodes it on the fly.</span></div>
+          <div><b data-i18n="f2b">Automatic H.264 conversion</b><span data-i18n="f2s">Add an MP4 and the app can convert it to H.264 when the original encoding isn't supported by the player.</span></div>
         </div>
         <div class="feature reveal pop" data-reveal-child>
-          <div><b data-i18n="f3b">Two-tier playback repair</b><span data-i18n="f3s">The player rebuilds broken streams, and can force a full conversion when a file resists.</span></div>
+          <div><b data-i18n="f3b">Two-tier playback repair</b><span data-i18n="f3s">If playback runs into problems, the player can try to repair the stream. A full conversion is also available for files that still won't play properly.</span></div>
         </div>
         <div class="feature wip reveal pop" data-reveal-child>
-          <div><b data-i18n="f4b">Multi-language subtitles</b><span data-i18n="f4s">Drop SRT files next to the video, one per language. The player switches tracks instantly.</span></div>
+          <div><b data-i18n="f4b">Multi-language subtitles</b><span data-i18n="f4s">Put SRT subtitle files beside the video, with one file for each language. The available tracks can then be selected in the player.</span></div>
           <span class="wip-tag" data-i18n="tag.wip">In dev</span>
         </div>
         <div class="feature reveal pop" data-reveal-child>
-          <div><b data-i18n="f5b">Peer health indicator</b><span data-i18n="f5s">A live verdict on every video: enough seeders to watch now, or worth waiting for.</span></div>
+          <div><b data-i18n="f5b">Peer health indicator</b><span data-i18n="f5s">This will show whether a video has enough active peers to play smoothly or may need more time to become available.</span></div>
         </div>
         <div class="feature reveal pop" data-reveal-child>
-          <div><b data-i18n="f6b">Light, dark, system</b><span data-i18n="f6s">Themes and an interface in English or French. Pick once, forget about it.</span></div>
+          <div><b data-i18n="f6b">Light, dark, system</b><span data-i18n="f6s">Choose a light or dark appearance, or follow your system setting. The interface is available in English and French.</span></div>
         </div>
         <div class="feature reveal pop" data-reveal-child>
-          <div><b data-i18n="f7b">System tray</b><span data-i18n="f7s">Close the window and the app keeps seeding in the background, out of your way.</span></div>
+          <div><b data-i18n="f7b">System tray</b><span data-i18n="f7s">When enabled, the app can keep sharing video fragments after you close its main window.</span></div>
         </div>
         <div class="feature reveal pop" data-reveal-child>
-          <div><b data-i18n="f8b">No account</b><span data-i18n="f8s">A local identity is generated at first launch. No email, no profile, ever.</span></div>
+          <div><b data-i18n="f8b">No account</b><span data-i18n="f8s">The app creates a local identity on first launch. You don't need to provide an email address or create a public profile.</span></div>
         </div>
         <div class="feature wip reveal pop" data-reveal-child>
-          <div><b data-i18n="f9b">Phone app</b><span data-i18n="f9s">iPhone and Android, as simple as the desktop app.</span></div>
+          <div><b data-i18n="f9b">Phone app</b><span data-i18n="f9s">Mobile versions for iPhone and Android are planned. For now, shared links can be opened in a phone browser.</span></div>
           <span class="wip-tag" data-i18n="tag.wip">In dev</span>
         </div>
       </div>
@@ -387,19 +402,15 @@
   <section class="section" id="privacy">
     <div class="wrap">
       <p class="label reveal" data-reveal-group="priv" data-i18n="priv.label">Privacy &amp; engineering</p>
-      <h2 class="reveal" data-reveal-group="priv" data-i18n="priv.h2">No account. No tracking. No cloud.</h2>
+      <h2 class="reveal" data-reveal-group="priv" data-i18n="priv.h2">No account or central video library</h2>
       <div class="two-col">
         <div>
-          <p class="muted" data-i18n="priv.p1">DevAppP2P never asks for an email, a phone number or a profile. Your identity is a
-          random key generated on your machine at first launch. Videos are distributed BitTorrent-style,
-          which means files travel directly between viewers, not through us — there is no “us” to travel through.</p>
+          <p class="muted" data-i18n="priv.p1">You don't need to register or enter personal details to use DevAppP2P. The app creates a random identity key on your device the first time you open it. Videos are shared between participating devices, using an approach similar to BitTorrent, rather than being stored on a central video server.</p>
           <p class="note" data-i18n="priv.n1"><b>One honest note.</b> Like any torrent, your IP address is visible to the peers you
           exchange data with. That is how peer-to-peer works. We will not pretend otherwise.</p>
         </div>
         <div>
-          <p class="muted" data-i18n="priv.p2">The interface runs on Electron; the hot paths — video file inspection, download-range
-          computation, fragment scanning and peer health — live in a native Rust module. The window comes up
-          in about a quarter of a second on a mid-range laptop, and the app idles at a trickle.</p>
+          <p class="muted" data-i18n="priv.p2">The desktop interface is built with Electron. Some of the more performance-sensitive work, such as inspecting video files, calculating download ranges and scanning shared fragments, is handled by a native Rust module.</p>
         </div>
       </div>
     </div>
@@ -444,53 +455,42 @@
         <span data-i18n="hash.i">SHA-256 (installer):</span> <b>fae993957a3f8ef19c27e61c17ea095de9bceeb9b121bf8d6f0265b345427fb9</b><br>
         <span data-i18n="hash.p">SHA-256 (portable):</span> <b>2eaaa16bced58a682a1841d0dd8a56f8f68240bc06c9462e51d6533b587591ee</b>
       </div>
-      <p class="sign-note" data-i18n="dl.sign">The executable is not code-signed yet, so Windows SmartScreen may warn on first run:
-      choose “More info”, then “Run anyway”. Code signing is on the roadmap.</p>
+      <p class="sign-note" data-i18n="dl.sign">The executable is not code-signed yet, so Windows SmartScreen may warn on first run: choose “More info”, then “Run anyway”. Code signing is on the roadmap.</p>
     </div>
   </section>
 
   <section class="section" id="faq">
     <div class="wrap">
       <p class="label reveal" data-reveal-group="faq" data-i18n="faq.label">FAQ</p>
-      <h2 class="reveal" data-reveal-group="faq" data-i18n="faq.h2">Straight answers.</h2>
+      <h2 class="reveal" data-reveal-group="faq" data-i18n="faq.h2">A few things you might be wondering</h2>
       <div style="margin-top: 32px">
         <details class="reveal" data-reveal-child>
           <summary data-i18n="faq.q1">Do I need an account?</summary>
-          <p data-i18n="faq.a1">No. The app generates a local identity at first launch and stores it on your machine.
-          There is no signup, no email verification, no password to forget.</p>
+          <p data-i18n="faq.a1">No. The app creates and stores a local identity on your device the first time you launch it. There's no signup form, email address or password.</p>
         </details>
         <details class="reveal" data-reveal-child>
           <summary data-i18n="faq.q2">Do I need to open ports or configure my box?</summary>
-          <p data-i18n="faq.a2">No. The feed and the share links go through WebRTC connections between the apps, and those
-          go through closed boxes on their own. Opening ports is optional — it only speeds up direct connections.</p>
+          <p data-i18n="faq.a2">Usually not. The apps use WebRTC to establish connections, including on many networks where incoming connections are restricted. Opening ports is optional and may help some direct connections.</p>
         </details>
         <details class="reveal" data-reveal-child>
           <summary data-i18n="faq.q3">What happens to a video after 72 hours?</summary>
-          <p data-i18n="faq.a3">It disappears from every feed. If people were still watching it recently, its fragments keep
-          circulating between peers and re-publishing is instant; otherwise the video is simply gone —
-          that is the point of an ephemeral network.</p>
+          <p data-i18n="faq.a3">After 72 hours, it expires from the network. If other users still have its fragments, it may remain available for a while; otherwise, it gradually disappears. Someone may also have saved a copy before it expired.</p>
         </details>
         <details class="reveal" data-reveal-child>
           <summary data-i18n="faq.q4">Who can see my IP address?</summary>
-          <p data-i18n="faq.a4">The peers you exchange video data with, like on any torrent network. The app works without an
-          account, so there is no profile to link the address to — but the exchange itself is visible
-          to its participants.</p>
+          <p data-i18n="faq.a4">Your IP address may be visible to the peers your device exchanges data with. Peer-to-peer sharing does not hide your network address.</p>
         </details>
         <details class="reveal" data-reveal-child>
           <summary data-i18n="faq.q5">Why is Windows warning me about the installer?</summary>
-          <p data-i18n="faq.a5">The executable is not code-signed yet — signing certificates cost money and are planned.
-          SmartScreen reacts to unknown publishers, not to detected threats. You can check the SHA-256
-          checksums published above against the file you downloaded.</p>
+          <p data-i18n="faq.a5">The current executable hasn't been code-signed. Windows may therefore show a SmartScreen warning because the publisher is unknown. That warning alone doesn't establish whether a file is safe; check that the download came from the official project page and compare its SHA-256 hash with the value listed above.</p>
         </details>
         <details class="reveal" data-reveal-child>
           <summary data-i18n="faq.q6">Does it work without internet?</summary>
-          <p data-i18n="faq.a6">On a local network, yes: peers discover each other automatically and videos travel directly.
-          Across the internet, the swarm needs connectivity — that is the medium it travels over.</p>
+          <p data-i18n="faq.a6">Yes, between devices on the same local network. Sharing with people outside that network requires an internet connection.</p>
         </details>
         <details class="reveal" data-reveal-child>
           <summary data-i18n="faq.q7">How do I publish a video?</summary>
-          <p data-i18n="faq.a7">Drag an MP4 into the app, pick a category, publish. For subtitles, put SRT files next to the
-          video with the language in the filename — the app picks them up as switchable tracks.</p>
+          <p data-i18n="faq.a7">Drag an MP4 into the app, choose a category and publish it. To add subtitles, place SRT files beside the video and include the language in each filename.</p>
         </details>
       </div>
     </div>
@@ -499,14 +499,10 @@
   <section class="section" id="terms">
     <div class="wrap">
       <p class="label reveal" data-reveal-group="terms" data-i18n="terms.label">Terms of use</p>
-      <h2 class="reveal" data-reveal-group="terms" data-i18n="terms.h2">The short version.</h2>
-      <p class="muted" style="max-width: 78ch" data-i18n="terms.p1">DevAppP2P is an ephemeral video network. Videos exist only while peers
-      keep them, and expire after 72 hours. The network is a collective memory, not a vault: a video that disappeared
-      may still have been copied before it expired.</p>
-      <p class="muted" style="max-width: 78ch" data-i18n="terms.p2">You are responsible for what you publish. Only share videos you have the
-      right to share. Content that breaks the community guidelines is removed from the feed.</p>
-      <p class="muted" style="max-width: 78ch" data-i18n="terms.p3">The app is provided as is, with no warranty. Using the network —
-      publishing, watching, keeping fragments alive — happens directly between peers.</p>
+      <h2 class="reveal" data-reveal-group="terms" data-i18n="terms.h2">A few basic rules</h2>
+      <p class="muted" style="max-width: 78ch" data-i18n="terms.p1">DevAppP2P is a temporary, peer-to-peer video network. Videos are shared by participating devices and normally expire after 72 hours. Expiry doesn't undo copies that someone may have made while a video was available.</p>
+      <p class="muted" style="max-width: 78ch" data-i18n="terms.p2">You're responsible for the videos you publish. Only share content you have permission to distribute, and follow the community rules. Content that breaks those rules may be removed from the feed.</p>
+      <p class="muted" style="max-width: 78ch" data-i18n="terms.p3">The app is provided as is, without a warranty. Sharing, watching and storing video fragments depend on the devices and network connections of the peers taking part.</p>
     </div>
   </section>
 
@@ -531,7 +527,7 @@
       </div>
     </div>
     <div class="wrap foot-bottom">
-      <span data-i18n="foot.tagline">Peer-to-peer video. No platform in the middle.</span>
+      <span data-i18n="foot.tagline">Videos shared directly between users.</span>
       <span class="mono" data-i18n="foot.made">Made by Brazo · v0.8.0 · © 2026</span>
     </div>
   </footer>
@@ -631,8 +627,8 @@
       "nav.download": "Download",
       "foot.discord": "Discord",
       "hero.label": "Peer-to-peer video · v0.8.0 · Windows",
-      "hero.h1": "Video carried by its viewers.",
-      "hero.sub": "DevAppP2P is peer-to-peer video. Publish a video and it appears in the feed of every connected user — across the internet, through closed boxes, with nothing to configure.",
+      "hero.h1": "Videos shared by the people watching them.",
+      "hero.sub": "DevAppP2P lets people share videos directly with each other. Publish a video and it shows up in the feed of connected users, even when they're on different networks. There's no central video server to manage.",
       "hero.cta": "Download for Windows",
       "hero.ctaSub": "v0.8.0 · 105 MB",
       "hero.cta2": "All download options",
@@ -644,43 +640,43 @@
       "stat.s6": "no server farms behind your views",
       "install.label": "Install and use",
       "install.h": "Install. Publish. That's it.",
-      "install.p": "No account. No box configuration. No ports to open. You publish a video and it reaches the others on its own — their videos land in your feed the same way. The app does everything by itself.",
+      "install.p": "There's no account to create and no router settings to change. Add a video to the app and it starts sharing it with connected users. Their videos show up in your feed too.",
       "how.label": "How it works",
-      "how.h2": "Three moves, no middleman.",
+      "how.h2": "How sharing works",
       "step1.h": "Publish",
-      "step1.p": "Drop an MP4 in the app. It is converted to H.264 when needed, seeded to the swarm, and appears in the feed of every connected peer — on your network and across the internet.",
+      "step1.p": "Add an MP4 to the app. If its format needs converting, the app can turn it into H.264 before sharing it with connected users on your local network or over the internet.",
       "step2.h": "Watch",
-      "step2.p": "Click a video and it streams while it downloads. Pick the quality like on YouTube — the publisher's app prepares every step up to 8K. The built-in player repairs broken playback by itself and handles multi-language subtitle tracks.",
+      "step2.p": "Choose a video to start watching while the rest of it downloads. Available quality levels depend on the versions prepared by the person who published it (up to 8K). The player also supports subtitle tracks in different languages and has tools to recover from playback issues.",
       "step3.h": "Keep it alive",
-      "step3.p": "Every video expires after 72 hours. Watching renews it: each viewer holds fragments, so wanted videos survive and ignored ones quietly disappear. Nothing is kept forever, by design.",
+      "step3.p": "Videos have a 72-hour expiry period. When someone watches a video, the fragments they keep can help it stay available. Videos that nobody is watching eventually disappear from the network.",
       "feat.label": "Features",
-      "feat.h2": "A small app that does the job.",
+      "feat.h2": "What you can do with it",
       "f0b": "Share links, zero setup",
-      "f0s": "Copy a link, send it anywhere. It plays in a plain browser — no install, no port forwarding.",
+      "f0s": "Copy a video link and share it. The recipient can open it in a browser without installing the desktop app.",
       "f1b": "Works behind any box",
-      "f1s": "The feed and the share links travel through WebRTC connections between apps. Nothing to open, nothing to forward.",
+      "f1s": "The apps use WebRTC to connect when possible. In most cases, you can get started without changing your router settings.",
       "f2b": "Automatic H.264 conversion",
-      "f2s": "Publish any MP4. If the codec is not playable everywhere, the app re-encodes it on the fly.",
+      "f2s": "Add an MP4 and the app can convert it to H.264 when the original encoding isn't supported by the player.",
       "f3b": "Two-tier playback repair",
-      "f3s": "The player rebuilds broken streams, and can force a full conversion when a file resists.",
+      "f3s": "If playback runs into problems, the player can try to repair the stream. A full conversion is also available for files that still won't play properly.",
       "f4b": "Multi-language subtitles",
-      "f4s": "Drop SRT files next to the video, one per language. The player switches tracks instantly.",
+      "f4s": "Put SRT subtitle files beside the video, with one file for each language. The available tracks can then be selected in the player.",
       "f5b": "Peer health indicator",
-      "f5s": "A live verdict on every video: enough seeders to watch now, or worth waiting for.",
+      "f5s": "This will show whether a video has enough active peers to play smoothly or may need more time to become available.",
       "f6b": "Light, dark, system",
-      "f6s": "Themes and an interface in English or French. Pick once, forget about it.",
+      "f6s": "Choose a light or dark appearance, or follow your system setting. The interface is available in English and French.",
       "f7b": "System tray",
-      "f7s": "Close the window and the app keeps seeding in the background, out of your way.",
+      "f7s": "When enabled, the app can keep sharing video fragments after you close its main window.",
       "f8b": "No account",
-      "f8s": "A local identity is generated at first launch. No email, no profile, ever.",
+      "f8s": "The app creates a local identity on first launch. You don't need to provide an email address or create a public profile.",
       "f9b": "Phone app",
-      "f9s": "iPhone and Android, as simple as the desktop app.",
+      "f9s": "Mobile versions for iPhone and Android are planned. For now, shared links can be opened in a phone browser.",
       "tag.wip": "In dev",
       "priv.label": "Privacy &amp; engineering",
-      "priv.h2": "No account. No tracking. No cloud.",
-      "priv.p1": "DevAppP2P never asks for an email, a phone number or a profile. Your identity is a random key generated on your machine at first launch. Videos are distributed BitTorrent-style, which means files travel directly between viewers, not through us — there is no “us” to travel through.",
-      "priv.n1": "<b>One honest note.</b> Like any torrent, your IP address is visible to the peers you exchange data with. That is how peer-to-peer works. We will not pretend otherwise.",
-      "priv.p2": "The interface runs on Electron; the hot paths — video file inspection, download-range computation, fragment scanning and peer health — live in a native Rust module. The window comes up in about a quarter of a second on a mid-range laptop, and the app idles at a trickle.",
+      "priv.h2": "No account or central video library",
+      "priv.p1": "You don't need to register or enter personal details to use DevAppP2P. The app creates a random identity key on your device the first time you open it. Videos are shared between participating devices, using an approach similar to BitTorrent, rather than being stored on a central video server.",
+      "priv.n1": "<b>A privacy detail worth knowing.</b> Other peers you exchange data with may be able to see your IP address. That's a normal part of peer-to-peer connections, so DevAppP2P should not be treated as an IP-masking tool.",
+      "priv.p2": "The desktop interface is built with Electron. Some of the more performance-sensitive work, such as inspecting video files, calculating download ranges and scanning shared fragments, is handled by a native Rust module.",
       "dl.label": "Download",
       "dl.h2": "Get DevAppP2P",
       "dl.sub": "v0.8.0 · released 2026-12-25 · Windows 10/11, 64-bit",
@@ -696,33 +692,33 @@
       "hash.p": "SHA-256 (portable):",
       "dl.sign": "The executable is not code-signed yet, so Windows SmartScreen may warn on first run: choose “More info”, then “Run anyway”. Code signing is on the roadmap.",
       "faq.label": "FAQ",
-      "faq.h2": "Straight answers.",
+      "faq.h2": "A few things you might be wondering",
       "faq.q1": "Do I need an account?",
-      "faq.a1": "No. The app generates a local identity at first launch and stores it on your machine. There is no signup, no email verification, no password to forget.",
+      "faq.a1": "No. The app creates and stores a local identity on your device the first time you launch it. There's no signup form, email address or password.",
       "faq.q2": "Do I need to open ports or configure my box?",
-      "faq.a2": "No. The feed and the share links go through WebRTC connections between the apps, and those go through closed boxes on their own. Opening ports is optional — it only speeds up direct connections.",
+      "faq.a2": "Usually not. The apps use WebRTC to establish connections, including on many networks where incoming connections are restricted. Opening ports is optional and may help some direct connections.",
       "faq.q3": "What happens to a video after 72 hours?",
-      "faq.a3": "It disappears from every feed. If people were still watching it recently, its fragments keep circulating between peers and re-publishing is instant; otherwise the video is simply gone — that is the point of an ephemeral network.",
+      "faq.a3": "After 72 hours, it expires from the network. If other users still have its fragments, it may remain available for a while; otherwise, it gradually disappears. Someone may also have saved a copy before it expired.",
       "faq.q4": "Who can see my IP address?",
-      "faq.a4": "The peers you exchange video data with, like on any torrent network. The app works without an account, so there is no profile to link the address to — but the exchange itself is visible to its participants.",
+      "faq.a4": "Your IP address may be visible to the peers your device exchanges data with. Peer-to-peer sharing does not hide your network address.",
       "faq.q5": "Why is Windows warning me about the installer?",
-      "faq.a5": "The executable is not code-signed yet — signing certificates cost money and are planned. SmartScreen reacts to unknown publishers, not to detected threats. You can check the SHA-256 checksums published above against the file you downloaded.",
+      "faq.a5": "The current executable hasn't been code-signed. Windows may therefore show a SmartScreen warning because the publisher is unknown. That warning alone doesn't establish whether a file is safe; check that the download came from the official project page and compare its SHA-256 hash with the value listed above.",
       "faq.q6": "Does it work without internet?",
-      "faq.a6": "On a local network, yes: peers discover each other automatically and videos travel directly. Across the internet, the swarm needs connectivity — that is the medium it travels over.",
+      "faq.a6": "Yes, between devices on the same local network. Sharing with people outside that network requires an internet connection.",
       "faq.q7": "How do I publish a video?",
-      "faq.a7": "Drag an MP4 into the app, pick a category, publish. For subtitles, put SRT files next to the video with the language in the filename — the app picks them up as switchable tracks.",
+      "faq.a7": "Drag an MP4 into the app, choose a category and publish it. To add subtitles, place SRT files beside the video and include the language in each filename.",
       "terms.label": "Terms of use",
-      "terms.h2": "The short version.",
-      "terms.p1": "DevAppP2P is an ephemeral video network. Videos exist only while peers keep them, and expire after 72 hours. The network is a collective memory, not a vault: a video that disappeared may still have been copied before it expired.",
-      "terms.p2": "You are responsible for what you publish. Only share videos you have the right to share. Content that breaks the community guidelines is removed from the feed.",
-      "terms.p3": "The app is provided as is, with no warranty. Using the network — publishing, watching, keeping fragments alive — happens directly between peers.",
+      "terms.h2": "A few basic rules",
+      "terms.p1": "DevAppP2P is a temporary, peer-to-peer video network. Videos are shared by participating devices and normally expire after 72 hours. Expiry doesn't undo copies that someone may have made while a video was available.",
+      "terms.p2": "You're responsible for the videos you publish. Only share content you have permission to distribute, and follow the community rules. Content that breaks those rules may be removed from the feed.",
+      "terms.p3": "The app is provided as is, without a warranty. Sharing, watching and storing video fragments depend on the devices and network connections of the peers taking part.",
       "foot.about": "About DevAppP2P",
       "foot.download": "Download",
       "foot.community": "Community",
       "foot.info": "Information",
       "foot.privacy": "Privacy",
       "foot.terms": "Terms of use",
-      "foot.tagline": "Peer-to-peer video. No platform in the middle.",
+      "foot.tagline": "Videos shared directly between users.",
       "foot.made": "Made by Brazo · v0.8.0 · © 2026"
     },
     fr: {
@@ -862,6 +858,112 @@
     apply(html.getAttribute("lang") === "fr" ? "en" : "fr");
   });
 
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+  var btn = document.getElementById("noel-btn");
+  var canvas = document.getElementById("snowfall");
+  if (!btn || !canvas) return;
+  var ctx = canvas.getContext("2d");
+  var W = 0, H = 0, flakes = [], raf = 0, running = false;
+  var mouse = { x: -9999, y: -9999 };
+  var calm = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var KEY = "devapp-noel";
+
+  function resize() {
+    W = canvas.width = window.innerWidth;
+    H = canvas.height = window.innerHeight;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  function spawn(fromTop) {
+    return {
+      x: Math.random() * W,
+      y: fromTop ? -8 : Math.random() * H,
+      r: 0.8 + Math.random() * 2.2,
+      vy: 0.25 + Math.random() * 0.75,
+      drift: (Math.random() - 0.5) * 0.3,
+      phase: Math.random() * Math.PI * 2,
+      melt: 0
+    };
+  }
+  function fill() {
+    var count = Math.min(150, Math.max(50, Math.floor(W / 9)));
+    flakes = [];
+    for (var i = 0; i < count; i++) flakes.push(spawn(false));
+  }
+
+  window.addEventListener("mousemove", function (e) {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+  });
+  window.addEventListener("mouseout", function () {
+    mouse.x = -9999;
+    mouse.y = -9999;
+  });
+
+  function tick() {
+    if (!running) return;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#e8e8e8";
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.phase += 0.012;
+      if (f.melt > 0) {
+        f.melt += 1;
+        f.r += 0.18;
+        ctx.globalAlpha = Math.max(0, 0.8 - f.melt / 14);
+        if (f.melt > 14) flakes[i] = spawn(true);
+      } else {
+        f.x += f.drift + Math.sin(f.phase) * 0.18;
+        f.y += f.vy;
+        if (f.y > H + 8) flakes[i] = spawn(true);
+        if (f.x < -8) f.x = W + 8; else if (f.x > W + 8) f.x = -8;
+        var dx = f.x - mouse.x, dy = f.y - mouse.y;
+        var reach = f.r + 1.5;
+        if (dx * dx + dy * dy < reach * reach) f.melt = 1;
+        ctx.globalAlpha = 0.45 + f.r * 0.14;
+      }
+      ctx.beginPath();
+      ctx.arc(f.x, f.y, f.r, 0, 6.2832);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    raf = window.requestAnimationFrame(tick);
+  }
+
+  function start() {
+    if (!running) { running = true; fill(); raf = window.requestAnimationFrame(tick); }
+  }
+  function stop() {
+    running = false;
+    window.cancelAnimationFrame(raf);
+    ctx.clearRect(0, 0, W, H);
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (!document.body.classList.contains("noel")) return;
+    if (document.hidden) stop(); else start();
+  });
+
+  function set(on) {
+    canvas.style.display = on ? "block" : "none";
+    document.body.classList.toggle("noel", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.title = on ? "Désactiver le thème Noël" : "Activer le thème Noël";
+    try { localStorage.setItem(KEY, on ? "1" : "0"); } catch (e) {}
+    if (on && calm) start(); else stop();
+  }
+
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  set(saved !== "0");
+
+  btn.addEventListener("click", function () {
+    set(btn.getAttribute("aria-pressed") !== "true");
+  });
 })();
 </script>
 </body>
