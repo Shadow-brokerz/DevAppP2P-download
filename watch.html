@@ -96,6 +96,13 @@
     color: var(--muted); font-size: 12.5px; line-height: 1.5;
   }
   .err { color: #ff9b9b; }
+  .direct {
+    display: none; align-items: center; gap: 8px; margin-bottom: 14px;
+    padding: 10px 16px; border-radius: 9px; text-decoration: none;
+    background: var(--accent); color: #fff; font-weight: 600; font-size: 13.5px;
+    width: fit-content;
+  }
+  .direct:hover { filter: brightness(1.15); }
 </style>
 </head>
 <body>
@@ -108,6 +115,7 @@
 
 <main>
   <div class="panel">
+    <a class="direct" id="directLink" style="display:none" target="_blank" rel="noopener" data-i18n="direct">Lecture directe (sans tracker)</a>
     <video id="player" controls playsinline></video>
 
     <div class="state" id="stateBox">
@@ -156,7 +164,8 @@ const I18N = {
     madeBy: 'Conçu par Brazo',
     dl: 'télécharger l’app',
     how: 'Le lien que tu as ouvert contient tout : la vidéo vit sur les appareils, pas ici.',
-    quality: 'Qualité'
+    quality: 'Qualité',
+    direct: 'Lecture directe (sans tracker)'
   },
   en: {
     tagline: 'Peer-to-peer video. No platform in the middle.',
@@ -174,7 +183,8 @@ const I18N = {
     madeBy: 'Made by Brazo',
     dl: 'download the app',
     how: 'The link you opened carries everything: the video lives on devices, not here.',
-    quality: 'Quality'
+    quality: 'Quality',
+    direct: 'Direct playback (no tracker)'
   }
 }
 
@@ -203,10 +213,21 @@ const player = $('player'), vTitle = $('vTitle'), vSub = $('vSub')
 const qualities = $('qualities'), keepNote = $('keepNote')
 
 let magnet = ''
-const hash = location.hash || ''
-const m = /[#&]m=([^&]+)/.exec(hash) || /[#&]m=([^&]+)/.exec(location.search || '')
+let sourceBase = ''
+const frag = (location.hash || '').replace(/^#/, '') || (location.search || '').replace(/^\?/, '')
+const m = /(?:^|&)m=(.*)$/.exec(frag)
 if (m) {
   try { magnet = decodeURIComponent(m[1]) } catch { magnet = m[1] }
+}
+const xsM = /(?:^|&)xs=([^&]+)/.exec(magnet)
+if (xsM) {
+  try { sourceBase = decodeURIComponent(xsM[1]) } catch { sourceBase = xsM[1] }
+}
+const ihMatch = magnet ? /urn:btih:([0-9a-fA-F]{40})/.exec(magnet) : null
+if (sourceBase && ihMatch) {
+  const link = document.getElementById('directLink')
+  link.href = sourceBase.replace(/\/+$/, '') + '/m#v=' + ihMatch[1].toLowerCase()
+  link.style.display = 'inline-flex'
 }
 
 function render() {
